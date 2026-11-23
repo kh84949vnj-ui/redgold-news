@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-11-23",
   "episode_label": "Monday, November 23, 2026",
-  "generated": "2026-11-20T11:47-06:00",
-  "generated_label": "Friday, November 20 at 11:47 AM",
+  "generated": "2026-11-22T19:59-06:00",
+  "generated_label": "Sunday, November 22 at 7:59 PM",
   "school_days": [],
   "closures": [
     {
@@ -36,20 +36,21 @@
   "weather": {
     "script": [
       "There's no school this week for Thanksgiving Break, so here's your forecast for the time off!",
-      "We're starting the week off stormy on Monday, with a 50 percent chance of showers and thunderstorms and a high of 68.",
-      "Clouds roll in Tuesday, topping out at 70, and the sun comes back out Wednesday, reaching 67.",
-      "Thursday stays mostly sunny, around 69, after a chilly start at 50.",
-      "And Friday stays partly sunny, around 68.",
-      "Keep an umbrella handy, and have a happy Thanksgiving, RedWolves!"
+      "We're starting the week off cool on Monday, with a high of 67 under mostly cloudy skies and a 27 percent chance of rain showers.",
+      "Tuesday brings a 35 percent chance of rain showers, topping out at 64.",
+      "The sun comes back out Wednesday, reaching 64.",
+      "Thursday stays partly sunny, around 65, after a chilly start at 45.",
+      "And clouds roll in Friday, topping out at 66.",
+      "Bundle up on those cold mornings, and have a happy Thanksgiving, RedWolves!"
     ],
     "days": [
       {
         "day": "Monday",
         "date": "2026-11-23",
-        "high": 68,
-        "low": 59,
-        "rain": 50,
-        "conditions": "Chance Showers And Thunderstorms",
+        "high": 67,
+        "low": 58,
+        "rain": 27,
+        "conditions": "Chance Rain Showers then Mostly Cloudy",
         "available": true,
         "extended": false,
         "observed": false
@@ -57,10 +58,10 @@
       {
         "day": "Tuesday",
         "date": "2026-11-24",
-        "high": 70,
-        "low": 56,
-        "rain": 18,
-        "conditions": "Slight Chance Rain Showers then Mostly Cloudy",
+        "high": 64,
+        "low": 54,
+        "rain": 35,
+        "conditions": "Chance Rain Showers",
         "available": true,
         "extended": false,
         "observed": false
@@ -68,10 +69,10 @@
       {
         "day": "Wednesday",
         "date": "2026-11-25",
-        "high": 67,
-        "low": 53,
-        "rain": 2,
-        "conditions": "Mostly Sunny",
+        "high": 64,
+        "low": 47,
+        "rain": 0,
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -79,10 +80,10 @@
       {
         "day": "Thursday",
         "date": "2026-11-26",
-        "high": 69,
-        "low": 50,
-        "rain": 5,
-        "conditions": "Mostly Sunny",
+        "high": 65,
+        "low": 45,
+        "rain": 8,
+        "conditions": "Partly Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -90,21 +91,19 @@
       {
         "day": "Friday",
         "date": "2026-11-27",
-        "high": 68,
-        "low": 55,
-        "rain": 14,
-        "conditions": "partly sunny",
+        "high": 66,
+        "low": 50,
+        "rain": 19,
+        "conditions": "Slight Chance Rain Showers then Mostly Cloudy",
         "available": true,
-        "extended": true,
+        "extended": false,
         "observed": false
       }
     ],
-    "updated": "Friday, November 20 at 11:30 AM",
+    "updated": "Sunday, November 22 at 7:45 PM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": [
-      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
-    ]
+    "notes": []
   },
   "menu": {
     "script": [
