@@ -1,9 +1,108 @@
 {
- "episode_date": "2026-11-23",
- "episode_label": "Monday, November 23, 2026",
- "generated": "2026-11-22T19:59-06:00",
- "generated_label": "Sunday, November 22 at 7:59 PM",
- "text": "[ANCHOR 1]\nWhat's up, RedWolves! I'm [ANCHOR 1].\n\n[ANCHOR 2]\nAnd I'm [ANCHOR 2]. Here's what you need to know this week. Stick with us for school news, the weather, and Student Voices.\n\n[CUE INTRO SEQUENCE]\n\n[ANCHOR 1]\nLet's start with what's happening this week. Thursday is Thanksgiving Day.\n\n[ANCHOR 2]\nRemember, there's no school all week for Thanksgiving Break.\n\n[ANCHOR 1]\n[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]\nStick around. [WEATHER REPORTER] has your forecast up next.\n\n[CUE BUMPER]\n\n[WEATHER]\nHey, RedWolves! I'm [WEATHER REPORTER]. There's no school this week for Thanksgiving Break, so here's your forecast for the time off!\nWe're starting the week off cool on Monday, with a high of 67 under mostly cloudy skies and a 27 percent chance of rain showers.\nTuesday brings a 35 percent chance of rain showers, topping out at 64.\nThe sun comes back out Wednesday, reaching 64.\nThursday stays partly sunny, around 65, after a chilly start at 45.\nAnd clouds roll in Friday, topping out at 66.\nBundle up on those cold mornings, and have a happy Thanksgiving, RedWolves!\n\n[CUE BUMPER]\n\n[CUE STUDENT VOICES]\n\n[MENU]\n[NO MENU THIS WEEK: no school, so no school meals. Skip this segment.]\n\n[ANCHOR 1]\nThat's it for this week's RGN. Enjoy the time off with your family.\n\n[ANCHOR 2]\nThanks for watching. Have a safe and happy Thanksgiving, RedWolves!\n\n[CUE OUTRO]\n",
- "board": [],
+ "episode_date": "2026-11-30",
+ "episode_label": "Monday, November 30, 2026",
+ "generated": "2026-11-27T07:59-06:00",
+ "generated_label": "Friday, November 27 at 7:59 AM",
+ "text": "[ANCHOR 1]\nHey, RedWolves! I'm [ANCHOR 1].\n\n[ANCHOR 2]\nAnd I'm [ANCHOR 2]. Here's what you need to know this week. Stick with us for school news, the weather, and Student Voices.\n\n[CUE INTRO SEQUENCE]\n\n[ANCHOR 1]\nLet's get into the news. You can catch the Juarez Lincoln High School Musical Friday at 10 a.m., Friday at 6:30 p.m., and Saturday at 2 p.m. [VERIFY: location] If you like theater, it's a great way to support our students.\n\n[ANCHOR 2]\nBreak a leg, everyone!\n\n[ANCHOR 1]\nYou can catch the Palmview High School \"Little Shop of Horror\"Theatre Musical Friday at 7 p.m., Saturday at 2 p.m., Saturday at 7 p.m., and Sunday at 2 p.m. [VERIFY: location] If you like theater, it's a great way to support our students.\n\n[ANCHOR 2]\n[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]\nStay with us. [WEATHER REPORTER] has the weather next.\n\n[CUE BUMPER]\n\n[WEATHER]\nHey, RedWolves! I'm [WEATHER REPORTER]. Let's take a look at this week's weather forecast!\nWe're starting the week off mild on Monday, with a high of 74 under sunny skies, after a chilly start at 49.\nTuesday warms up to 84, and Wednesday warms up to 87.\nThursday stays mostly sunny, around 86.\nAnd Friday cools down to 81.\nGrab a jacket for those chilly mornings, and have a great week, RedWolves!\n\n[CUE BUMPER]\n\n[CUE STUDENT VOICES]\n\n[MENU]\nHey, RedWolves! Here's what's cookin' this week.\nOn Monday, breakfast is Chocolate Muffin. For lunch, it's Cheeseburger, plus Tater Tots and Burger Salad.\nOn Tuesday, breakfast is Sausge, Egg and Cheese Croissant. For lunch, it's Chicken Nuggets with Dinner Roll, plus Mashed Potato with Gravy and Broccoli with Queso.\nOn Wednesday, breakfast is Tamale. For lunch, it's Nachos with Queso Blanco, plus Charro Beans and Taco Salad.\nOn Thursday, breakfast is Uncrustable. For lunch, it's Penne Pasta with Meatsause with Garlic Breadstick, plus Italian Vegetables and Garden Salad.\nOn Friday, breakfast is Assorted Cereal with Cracker. For lunch, it's Pizza with Wings, plus Baby Carrots and Garden Salad.\nEnjoy your meals, RedWolves!\n\n[ANCHOR 1]\nThat's it for this week's RGN. Don't forget, you can catch the Juarez Lincoln High School Musical Friday at 10 a.m., Friday at 6:30 p.m., and Saturday at 2 p.m.\n\n[ANCHOR 2]\nThanks for watching. Have a great week, RedWolves!\n\n[CUE OUTRO]\n",
+ "board": [
+  {
+   "when": "Wednesday, December 2, 6:00 PM",
+   "title": "Special Called Meeting",
+   "url": "https://meetings.boardbook.org/Public/Agenda/3263?meeting=768955",
+   "agenda_pending": false,
+   "items": [
+    {
+     "number": "5.1",
+     "text": "Recognition of Nathan Gael Montelongo, 2026 National STEM Engineering Award Recipient, presented by Ms. Brenda Garcia, Executive Director for Math & Science, & Ms. Jodie Adair, Deputy Chief of School Leadership",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.2",
+     "text": "Recognition of La Joya ISD Special Olympics Athletes - 2026 Area Bowling Competition, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.3",
+     "text": "Recognition of Memorial Middle School Boys Soccer 7th Grade Division 1 District Champions, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": true,
+     "student_interest": true
+    },
+    {
+     "number": "5.4",
+     "text": "Recognition of Palmview High School Girls Cross Country District 30-5A District Champions Regional and State Qualifiers, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.5",
+     "text": "Recognition of Palmview High School Boys Cross Country District 30-5A District Champions Regional Qualifiers, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.6",
+     "text": "Recognition of La Joya High School Boys Cross Country Regional Qualifier, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.7",
+     "text": "Recognition of Palmview High School Volleyball District 30-5A Bi-District Playoffs, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.8",
+     "text": "Recognition of La Joya High School Volleyball District 31-6A Bi-District Playoffs, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.9",
+     "text": "Recognition of Palmview High School Football District 16-5A Bi-District Playoff Qualifiers, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.10",
+     "text": "Recognition of La Joya High School Football District 31-6A Bi-District Playoff Qualifiers, presented by Mr. Jos\u00e9 Pe\u00f1a, Executive Director of Athletics",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.11",
+     "text": "Recognition of Art Students and Teachers that Participated in the LJISD 4th Annual Chalk Art Festival, presented by Mr. Ruben Adame, Fine Arts Executive Director",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.12",
+     "text": "Recognition of Juarez-Lincoln High School, La Joya High School, and Palmview High School Marching Bands, presented by Mr. Ruben Adame, Fine Arts Executive Director",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "5.13",
+     "text": "Recognition of Juarez-Lincoln High School, La Joya High School, and Palmview High School Drill Teams, presented by Mr. Ruben Adame, Fine Arts Executive Director",
+     "flagged": false,
+     "student_interest": true
+    },
+    {
+     "number": "6.1",
+     "text": "December 9, 2026: Regular Board Meeting",
+     "flagged": false,
+     "student_interest": false
+    },
+    {
+     "number": "6.2",
+     "text": "December 21, 2026, to January 1, 2027: School Holiday Break - Central Administration will be closed, and there will be no classes for students",
+     "flagged": false,
+     "student_interest": false
+    }
+   ]
+  }
+ ],
  "board_picks": {}
 }
