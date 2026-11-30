@@ -32,7 +32,8 @@ class BoardWording(unittest.TestCase):
             "const sets = " + json.dumps(sets) + "; const mt = " + json.dumps(MEETING) + ";"
             "console.log(JSON.stringify(sets.map((s) => m.boardSummary(mt, s))));})"
         )
-        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
+        # Sent on stdin: as a -e argument it is too long for Linux.
+        out = subprocess.run(["node", "--input-type=commonjs", "-"], input=js, capture_output=True, text=True, check=True).stdout
         self.assertEqual([board_summary(MEETING, s) for s in sets], json.loads(out))
 
     def test_summary_groups_by_kind(self):
