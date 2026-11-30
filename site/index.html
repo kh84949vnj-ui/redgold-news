@@ -124,6 +124,20 @@ button.copy.done { background: var(--gold); color: #1d1718; }
 .board-save { font-size: 13px; color: var(--muted); }
 .board-save.err { color: var(--flag); font-weight: 600; }
 
+/* Paste box: leads from Facebook, ParentSquare and other posts */
+.paste { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 10px; display: grid; gap: 10px; }
+.paste label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); min-width: 0; }
+.paste textarea, .paste input { font: 16px var(--body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; min-width: 0; }
+.paste textarea { resize: vertical; min-height: 96px; }
+.paste textarea:focus-visible, .paste input:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.paste-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; align-items: end; }
+.paste-actions { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.paste fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.lead.pasted .detail { white-space: pre-line; color: var(--ink); }
+.lead .lead-links { display: flex; gap: 12px; align-items: center; }
+button.remove { font: 600 13px var(--body); background: none; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; padding: 4px 0; }
+button.remove:hover { color: var(--red); }
+
 .notes { margin-top: 12px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--gold); padding: 2px 0 2px 10px; }
 .notes p { margin: 2px 0; overflow-wrap: anywhere; }
 .err { color: var(--flag); font-weight: 600; }
@@ -222,6 +236,8 @@ footer p { margin: 4px 0; max-width: 80ch; }
         });
         news += `<div id="boardLines"></div>`;
       }
+      keywords = n.sensitive_keywords || [];
+      news += pasteSection();
       news += notes(n.notes);
     }
     news += `</section>`;
@@ -243,12 +259,137 @@ footer p { margin: 4px 0; max-width: 80ch; }
     wx += `</section>`;
 
     const foot = `<footer>
-      <p>Sources: La Joya ISD district calendar (lajoyaisd.com), BoardBook public meetings, and the National Weather Service. The menu segment is made separately.</p>
+      <p>Sources: La Joya ISD district calendar (lajoyaisd.com), BoardBook public meetings, and the National Weather Service, plus any posts the team pastes in. The menu segment is made separately.</p>
       <p>The episode order: anchor open, show open, news (block 3), bumper, weather (block 5), bumper, student voices, menu (block 8), anchor close, outro.</p>
     </footer>`;
 
     app.innerHTML = week + news + wx + foot;
     if (boardMeetings.length) startPicks(d.episode_date);
+    if (!n.error) startPasted(d.episode_date);
+  }
+
+  // ---------------------------------------------------------- pasted posts
+  // Some school news only goes out on Facebook or ParentSquare, which the
+  // script can't read. Students paste a post here; it's saved for the whole
+  // team under pasted/<episode date>/posts, and Claude copies it into
+  // output/<monday>/pasted_posts.json for the tip sheet and the script draft.
+  let keywords = [];
+  let pasted = [];
+  let pasteDb = null, pasteWrite = true, pasteDate = "";
+  const pasteNote = (t, err) => { const el = document.getElementById("pasteSave"); if (el) { el.textContent = t; el.classList.toggle("err", !!err); } };
+
+  function pasteSection() {
+    return `<h3 class="sub">From Facebook and other posts</h3>
+      <p class="intro" style="margin-top:0">Some news only goes out on the district or campus Facebook pages or on ParentSquare. Paste a post here to add it as a lead for this week. Check it with whoever posted it before it goes in a script.</p>
+      <form class="paste" id="pasteForm" novalidate>
+        <fieldset id="pasteFields">
+          <label>Post text<textarea id="pasteText" maxlength="2000" required placeholder="Paste the words of the post"></textarea></label>
+          <div class="paste-row">
+            <label>Link to the post<input id="pasteUrl" type="url" inputmode="url" placeholder="https://www.facebook.com/…"></label>
+            <label>Posted by<input id="pasteSource" list="pasteSources" maxlength="80" placeholder="La Joya ISD Facebook"></label>
+          </div>
+          <datalist id="pasteSources"><option value="La Joya ISD Facebook"><option value="Jimmy Carter ECHS Facebook"><option value="ParentSquare"></datalist>
+          <div class="paste-actions"><button class="copy" type="submit">Add lead</button><span class="board-save" id="pasteSave"></span></div>
+        </fieldset>
+      </form>
+      <ul class="leads" id="pastedList"></ul>`;
+  }
+
+  // Same rule as the Python side (rgn/common.py matches_any): whole words, plurals allowed.
+  function sensitive(text) {
+    const low = String(text).toLowerCase();
+    return keywords.some((k) => new RegExp("\\b" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?\\b").test(low));
+  }
+
+  function headline(text) {
+    const first = String(text).trim().split(/\n|(?<=[.!?])\s/)[0];
+    return first.length > 140 ? first.slice(0, 137).trimEnd() + "…" : first;
+  }
+
+  function paintPasted() {
+    const list = document.getElementById("pastedList");
+    if (!list) return;
+    list.innerHTML = pasted.map((p) => {
+      const flag = sensitive(p.text);
+      const added = p.at ? new Date(p.at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+      const link = /^https:\/\//i.test(p.url || "") ? `<a class="src" href="${esc(p.url)}" target="_blank" rel="noopener">Post ↗</a>` : "";
+      const remove = pasteWrite ? `<button class="remove" type="button" data-remove="${esc(p.id)}">Remove</button>` : "";
+      return `<li class="lead pasted${flag ? " flag" : ""}">
+        <div><div class="when">${esc(p.source || "Pasted post")}${added ? " · added " + esc(added) : ""}</div><div class="title">${esc(headline(p.text))}${flag ? `<span class="chip flag">See adviser</span>` : ""}</div></div>
+        <div class="lead-links">${link}${remove}</div>
+        ${flag ? `<div class="flag-note">Sensitive topic. Do not write this one until you have talked with the adviser.</div>` : `<div class="detail">${esc(p.text)}</div>`}
+      </li>`;
+    }).join("");
+  }
+
+  function pasteLocal(save) {
+    const key = "rgn-pasted-" + pasteDate;
+    if (save) { try { localStorage.setItem(key, JSON.stringify(pasted)); } catch (e) {} return; }
+    try { pasted = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { pasted = []; }
+  }
+
+  async function startPasted(date) {
+    pasteDate = date;
+    const form = document.getElementById("pasteForm");
+    form.addEventListener("submit", addPasted);
+    document.getElementById("pastedList").addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-remove]");
+      if (b) removePasted(b.dataset.remove);
+    });
+    const c = window.claude;
+    pasteDb = c && c.use ? await c.use("db") : null;
+    if (!pasteDb) {
+      pasteLocal(false);
+      pasteNote("Saved in this browser only. Open the Story Desk on claude.ai to share posts with the team.");
+      paintPasted();
+      return;
+    }
+    const user = await c.use("user");
+    if (user && (await user.can("data.write")) === false) {
+      pasteWrite = false;
+      document.getElementById("pasteFields").disabled = true;
+      pasteNote("View only: ask the adviser for edit access to add posts.");
+    }
+    const timer = setTimeout(() => pasteNote("Can't reach saved posts yet."), 10000);
+    pasteDb.collection("pasted/" + date + "/posts").orderBy("at").onSnapshot((snap) => {
+      clearTimeout(timer);
+      pasted = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      paintPasted();
+    }, () => { clearTimeout(timer); pasteNote("Lost the connection to saved posts. Reload to try again.", true); });
+  }
+
+  async function addPasted(e) {
+    e.preventDefault();
+    if (!pasteWrite) return;
+    const text = document.getElementById("pasteText").value.trim();
+    const url = document.getElementById("pasteUrl").value.trim();
+    const source = document.getElementById("pasteSource").value.trim();
+    if (!text) { pasteNote("Paste the post's text first.", true); document.getElementById("pasteText").focus(); return; }
+    if (url && !/^https:\/\/\S+$/i.test(url)) { pasteNote("The link should start with https://", true); document.getElementById("pasteUrl").focus(); return; }
+    const post = { text: text.slice(0, 2000), url, source: source.slice(0, 80), at: new Date().toISOString() };
+    const fields = document.getElementById("pasteFields");
+    fields.disabled = true;
+    pasteNote("Saving…");
+    try {
+      if (pasteDb) await pasteDb.collection("pasted/" + pasteDate + "/posts").add(post);
+      else { pasted.push({ id: "local-" + Date.now(), ...post }); pasteLocal(true); paintPasted(); }
+      document.getElementById("pasteText").value = "";
+      document.getElementById("pasteUrl").value = "";
+      pasteNote(sensitive(text) ? "Added. It matched a sensitive topic, so it's marked for the adviser." : pasteDb ? "Added for the whole team." : "Added in this browser.");
+    } catch (err) {
+      if (err && err.code === "invalid_argument") { pasteWrite = false; pasteNote("View only: ask the adviser for edit access to add posts.", true); paintPasted(); }
+      else pasteNote("Couldn't save the post. Try again in a moment.", true);
+    } finally {
+      fields.disabled = !pasteWrite;
+    }
+  }
+
+  async function removePasted(id) {
+    if (!pasteWrite) return;
+    if (!pasteDb) { pasted = pasted.filter((p) => p.id !== id); pasteLocal(true); paintPasted(); return; }
+    pasteNote("Removing…");
+    try { await pasteDb.collection("pasted/" + pasteDate + "/posts").doc(id).delete(); pasteNote("Removed."); }
+    catch (err) { pasteNote("Couldn't remove it. Try again in a moment.", true); }
   }
 
   // ---------------------------------------------------------- board picks

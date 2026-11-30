@@ -59,6 +59,23 @@ class EpisodeScript(unittest.TestCase):
         self.assertIn("[VERIFY: location]", self.script)
         self.assertNotIn("Board", self.script)
 
+    def test_pasted_posts_are_notes_only(self):
+        from rgn.episode import pasted_leads
+        posts = [
+            {"text": "Congrats to our [band] on a 1st division rating! More photos below.", "url": "https://www.facebook.com/x/posts/1", "source": "La Joya ISD Facebook"},
+            {"text": "Campus was on lockdown this morning.", "url": "javascript:alert(1)", "source": "ParentSquare"},
+            {"text": "   ", "url": "", "source": ""},
+        ]
+        leads = pasted_leads(posts, ["lockdown"])
+        self.assertEqual(len(leads), 2)
+        self.assertEqual(leads[1]["url"], "")
+        script = build_script(WEEK, pasted=leads)
+        self.assertIn('[PASTED LEAD from La Joya ISD Facebook: "Congrats to our (band) on a 1st division rating!" https://www.facebook.com/x/posts/1', script)
+        self.assertIn("[FLAGGED: post from ParentSquare. See the adviser before covering this.]", script)
+        spoken = " ".join(spoken_sentences(script))
+        self.assertNotIn("band", spoken)
+        self.assertNotIn("lockdown", script)
+
     def test_flagged_topics_are_notes_only(self):
         week = json.loads(json.dumps(WEEK))
         week["news"]["leads"].append({"date": "2026-11-18", "end": "2026-11-18", "time": "",

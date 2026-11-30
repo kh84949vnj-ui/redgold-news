@@ -116,6 +116,8 @@ def collect(monday: dt.date) -> dict:
             "board_page": ev.BOARD_PAGE,
             "calendar_page": f"{c.DISTRICT_BASE}/calendar",
             "notes": t.notes,
+            # So the Story Desk can mark pasted posts the same way.
+            "sensitive_keywords": c.load_keywords("sensitive_keywords.txt"),
         }
     except Exception as ex:
         data["news"] = {"error": f"Tip sheet failed: {ex}. Check {c.DISTRICT_BASE}/calendar and {ev.BOARD_PAGE}."}
@@ -165,7 +167,7 @@ class PlainDoc:
         path.with_suffix(".txt").write_text("\n".join(self.text).strip() + "\n", encoding="utf-8")
 
 
-def write_doc(data: dict, path: Path) -> None:
+def write_doc(data: dict, path: Path, pasted: list[dict] | None = None) -> None:
     d = PlainDoc()
     d.heading(f"Red Gold News prep: episode of {data['episode_label']}", 16)
     d.para(f"Generated {data['generated_label']}")
@@ -217,20 +219,42 @@ def write_doc(data: dict, path: Path) -> None:
                 for it in mt["items"]:
                     tag = " [FLAGGED: sensitive, no draft]" if it["flagged"] else (" [student interest]" if it["student_interest"] else "")
                     d.para(f"{it['number']} {it['text']}{tag}", indent=2)
+        if pasted:
+            d.para("Pasted posts (Facebook, ParentSquare and others)", bold=True)
+            for p in pasted:
+                d.para(f"{p['source'] or 'Pasted post'}: {p['headline']}", indent=1)
+                if p["flagged"]:
+                    d.para("FLAGGED (sensitive topic): no draft. Adviser review before any coverage.", indent=2)
+                else:
+                    d.para(p["text"], indent=2)
+                if p["url"]:
+                    d.para(p["url"], indent=2)
         for x in n["notes"]:
             d.para(f"Note: {x}")
     d.save(path)
 
 
-def run(monday: dt.date, board_picks_file: Path | None = None) -> Path:
+def load_pasted(path: Path) -> list[dict]:
+    """Posts pasted on the Story Desk (saved by Claude from the page's
+    pasted/<episode date>/posts records): a JSON list of {text, url, source}."""
+    if not path.exists():
+        return []
+    from .episode import pasted_leads
+
+    return pasted_leads(json.loads(path.read_text(encoding="utf-8")), c.load_keywords("sensitive_keywords.txt"))
+
+
+def run(monday: dt.date, board_picks_file: Path | None = None, pasted_file: Path | None = None) -> Path:
     out = c.week_dir(monday)
     data = collect(monday)
     # Board agenda items picked on the Story Desk (saved by Claude from the
     # page, or written by hand): a JSON list of item keys.
     picks_path = board_picks_file or out / "board_picks.json"
     board_picks = json.loads(picks_path.read_text(encoding="utf-8")) if picks_path.exists() else []
+    # Kept out of week.json: that file is copied to the public site.
+    pasted = load_pasted(pasted_file or out / "pasted_posts.json")
     path = out / f"RGN Prep {monday.isoformat()}.docx"
-    write_doc(data, path)
+    write_doc(data, path, pasted)
     (out / "week.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
     SITE_DIR.mkdir(exist_ok=True)
     shutil.copy(out / "week.json", SITE_DIR / "week.json")
@@ -239,7 +263,7 @@ def run(monday: dt.date, board_picks_file: Path | None = None) -> Path:
     # calendar and NWS, with anchor names left as placeholders).
     from .episode import board_pick_lines, build_script
 
-    text = build_script(data, board_picks)
+    text = build_script(data, board_picks, pasted)
     (out / f"RGN Script {monday.isoformat()}.txt").write_text(text, encoding="utf-8")
     PROMPTER_SCRIPT.parent.mkdir(parents=True, exist_ok=True)
     PROMPTER_SCRIPT.write_text(json.dumps({
@@ -283,8 +307,9 @@ def main() -> None:
     ap.add_argument("--week", help="any date in the target week (default: the episode week)")
     ap.add_argument("--publish", action="store_true", help="commit and push the episode script to the live prompter")
     ap.add_argument("--board-picks", type=Path, help="JSON list of board item keys to include (default: output/<monday>/board_picks.json)")
+    ap.add_argument("--pasted", type=Path, help="JSON list of posts pasted on the Story Desk (default: output/<monday>/pasted_posts.json)")
     args = ap.parse_args()
-    path = run(c.parse_week(args.week), args.board_picks)
+    path = run(c.parse_week(args.week), args.board_picks, args.pasted)
     print("Saved", path)
     print("Saved", path.with_suffix(".txt"))
     print("Saved", SITE_DIR / "week.json", "(publish this with the student page)")

@@ -268,7 +268,41 @@ def board_pick_lines(week: dict, picks) -> dict:
     return out
 
 
-def build_script(week: dict, board_picks=None) -> str:
+def pasted_leads(posts, sensitive: list[str]) -> list[dict]:
+    """Story Desk posts -> [{source, text, url, headline, flagged}]. Pasted text
+    is never read on air as written: it becomes a bracketed note for the anchors."""
+    out = []
+    for p in posts or []:
+        text = re.sub(r"\s+", " ", str(p.get("text") or "")).strip()[:2000]
+        if not text:
+            continue
+        url = str(p.get("url") or "").strip()
+        first = re.split(r"(?<=[.!?])\s", text)[0]
+        out.append({
+            "source": re.sub(r"\s+", " ", str(p.get("source") or "")).strip()[:80],
+            "text": text,
+            "url": url if re.match(r"https://\S+$", url) else "",
+            "headline": first if len(first) <= 140 else first[:137].rstrip() + "…",
+            "flagged": bool(c.matches_any(text, sensitive)),
+        })
+    return out
+
+
+def pasted_notes(pasted) -> list[str]:
+    """One bracketed note per pasted post, for the news block of the draft."""
+    notes = []
+    for p in pasted or []:
+        src = p["source"] or "a pasted post"
+        if p["flagged"]:
+            notes.append(f"[FLAGGED: post from {src}. See the adviser before covering this.]")
+            continue
+        head = p["headline"].replace("[", "(").replace("]", ")")
+        link = f" {p['url']}" if p["url"] else ""
+        notes.append(f"[PASTED LEAD from {src}: \"{head}\"{link} Check it with whoever posted it, then write it in your own words.]")
+    return notes
+
+
+def build_script(week: dict, board_picks=None, pasted=None) -> str:
     import random
 
     rnd = random.Random(int(week["episode_date"].replace("-", "")))
@@ -305,6 +339,9 @@ def build_script(week: dict, board_picks=None) -> str:
         if it["kind"] == "flag":
             add(f"[{it['fact']}]")
             add("")
+    for note in pasted_notes(pasted):
+        add(note)
+        add("")
     reads = [it for it in items if it["kind"] == "read"]
     half = (len(reads) + 1) // 2 if len(reads) > 2 else len(reads)
     runs = [reads[:half], reads[half:]]
