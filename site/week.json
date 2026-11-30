@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-11-30",
   "episode_label": "Monday, November 30, 2026",
-  "generated": "2026-11-27T07:59-06:00",
-  "generated_label": "Friday, November 27 at 7:59 AM",
+  "generated": "2026-11-29T20:04-06:00",
+  "generated_label": "Sunday, November 29 at 8:04 PM",
   "school_days": [
     {
       "date": "2026-11-30",
@@ -31,18 +31,18 @@
   "weather": {
     "script": [
       "Let's take a look at this week's weather forecast!",
-      "We're starting the week off mild on Monday, with a high of 74 under sunny skies, after a chilly start at 49.",
-      "Tuesday warms up to 84, and Wednesday warms up to 87.",
-      "Thursday stays mostly sunny, around 86.",
-      "And Friday cools down to 81.",
-      "Grab a jacket for those chilly mornings, and have a great week, RedWolves!"
+      "We're starting the week off mild on Monday, with a high of 72 under sunny skies, after a chilly start at 45.",
+      "Tuesday warms up to 81, and Wednesday warms up to 86.",
+      "Thursday warms up to 89.",
+      "And Friday cools down to 85.",
+      "Bundle up on those cold mornings, and have a great week, RedWolves!"
     ],
     "days": [
       {
         "day": "Monday",
         "date": "2026-11-30",
-        "high": 74,
-        "low": 49,
+        "high": 72,
+        "low": 45,
         "rain": 0,
         "conditions": "Sunny",
         "available": true,
@@ -52,8 +52,8 @@
       {
         "day": "Tuesday",
         "date": "2026-12-01",
-        "high": 84,
-        "low": 56,
+        "high": 81,
+        "low": 51,
         "rain": 0,
         "conditions": "Sunny",
         "available": true,
@@ -63,8 +63,8 @@
       {
         "day": "Wednesday",
         "date": "2026-12-02",
-        "high": 87,
-        "low": 63,
+        "high": 86,
+        "low": 62,
         "rain": 0,
         "conditions": "Mostly Sunny",
         "available": true,
@@ -74,9 +74,9 @@
       {
         "day": "Thursday",
         "date": "2026-12-03",
-        "high": 86,
-        "low": 69,
-        "rain": 2,
+        "high": 89,
+        "low": 70,
+        "rain": 0,
         "conditions": "Mostly Sunny",
         "available": true,
         "extended": false,
@@ -85,21 +85,19 @@
       {
         "day": "Friday",
         "date": "2026-12-04",
-        "high": 81,
-        "low": 62,
+        "high": 85,
+        "low": 66,
         "rain": 0,
-        "conditions": "mostly sunny",
+        "conditions": "Mostly Sunny",
         "available": true,
-        "extended": true,
+        "extended": false,
         "observed": false
       }
     ],
-    "updated": "Friday, November 27 at 7:45 AM",
+    "updated": "Sunday, November 29 at 8:00 PM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": [
-      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
-    ]
+    "notes": []
   },
   "menu": {
     "script": [
