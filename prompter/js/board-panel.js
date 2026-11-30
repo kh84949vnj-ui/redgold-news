@@ -1,7 +1,9 @@
 // News rundown: the week's school board agenda, with a checkbox per item.
-// Checking adds a plain-English line to the script; unchecking takes it out.
-// Choices are kept with the news script (meta.board: key -> the added text).
-import { boardLine, itemKey } from "./board.js";
+// The checked items of each meeting become one summary paragraph in the
+// script; checking or unchecking rewrites that paragraph.
+// Choices are kept with the news script (meta.board: key -> the meeting's
+// paragraph; every key from one meeting holds the same text).
+import { boardSummary, itemKey } from "./board.js";
 
 /**
  * @param {object} app  what the panel needs from the page:
@@ -39,7 +41,7 @@ export function boardPanel(app) {
     body.className = "board-body";
     const tip = document.createElement("p");
     tip.className = "fine";
-    tip.textContent = "Check an item to add a line about it to the script. Uncheck to take it out. Flagged items need the adviser first.";
+    tip.textContent = "Check the items worth covering. They're summed up in one board paragraph in the script, which updates as you check and uncheck. Flagged items need the adviser first.";
     body.appendChild(tip);
     if (count) {
       const tools = document.createElement("label");
@@ -92,26 +94,29 @@ export function boardPanel(app) {
     const picked = { ...app.picked() };
     const key = itemKey(meeting, item);
     const sameMeeting = (k) => k.startsWith(meeting.url + "#");
-    if (on) {
-      const text = boardLine(meeting, item, !Object.keys(picked).some(sameMeeting));
-      picked[key] = text;
-      app.setPicked(picked);
-      app.editor.insertParagraph(text, /ADD CAMPUS STORY/, app.oneAnchor());
-      app.note("Added to the script.");
+    const oldText = Object.entries(picked).find(([k]) => sameMeeting(k))?.[1];
+    if (on) picked[key] = "";
+    else delete picked[key];
+    // This meeting's checked items, in agenda order.
+    const rows = meeting.items.length ? meeting.items : [null];
+    const keys = rows.map((it) => itemKey(meeting, it)).filter((k) => k in picked);
+    const items = keys.map((k) => rows.find((it) => itemKey(meeting, it) === k) || null);
+    const newText = keys.length ? boardSummary(meeting, items) : "";
+    let ok = true;
+    if (oldText && newText) ok = app.editor.replaceParagraph(oldText, newText);
+    else if (oldText) ok = app.editor.removeParagraph(oldText);
+    else if (newText) app.editor.insertParagraph(newText, /ADD CAMPUS STORY/, app.oneAnchor());
+    if (!ok) {
+      // The paragraph was edited by hand, so leave it and add the new summary.
+      if (newText) app.editor.insertParagraph(newText, /ADD CAMPUS STORY/, app.oneAnchor());
+      app.note(newText
+        ? "The board paragraph was edited, so a new summary was added. Delete the old one if you don't want it."
+        : "The board paragraph was edited, so it's still in the script. Delete it there if you don't want it.");
     } else {
-      const text = picked[key];
-      delete picked[key];
-      // If this line opened with the meeting time, the next item takes over.
-      const nextKey = text && text.startsWith("The school board") && Object.keys(picked).find(sameMeeting);
-      if (nextKey) {
-        const nextItem = meeting.items.find((it) => itemKey(meeting, it) === nextKey) || null;
-        const fresh = boardLine(meeting, nextItem, true);
-        if (app.editor.replaceParagraph(picked[nextKey], fresh)) picked[nextKey] = fresh;
-      }
-      app.setPicked(picked);
-      if (text && app.editor.removeParagraph(text)) app.note("Taken out of the script.");
-      else app.note("That line was edited, so it's still in the script. Delete it there if you don't want it.");
+      app.note(on ? "Board summary updated in the script." : newText ? "Board summary updated." : "Taken out of the script.");
     }
+    for (const k of keys) picked[k] = newText;
+    app.setPicked(picked);
     app.changed();
   }
 

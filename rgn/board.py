@@ -94,5 +94,104 @@ def board_line(meeting: dict, item: dict | None, first: bool) -> str:
     return f"The board will also look at {phrase}.{long}"
 
 
+# ---------------------------------------------------------------- summary
+# Several checked items from one meeting become one short paragraph that
+# groups them by kind instead of one line per item (same as boardSummary in
+# prompter/js/board.js).
+
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+KINDS = [
+    ("recognize", re.compile(r"^recognition of ", re.I)),
+    ("vote", re.compile(r"^(approval (of|to)|consider and take (possible )?action (to|on)) ", re.I)),
+    ("report", re.compile(r"^report on |\breport$", re.I)),
+]
+
+
+def _clean_title(text: str) -> str:
+    t = re.sub(r",?\s*(presented by|item lead:).*", "", str(text), count=1, flags=re.I)
+    t = re.sub(r"\s*\((texas )?government code[^)]*\)", "", t, flags=re.I)
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", t, count=1)
+    return re.sub(r"[\s.:-]+$", "", t, count=1).strip()
+
+
+def _trim_tail(s: str) -> str:
+    out = re.sub(rf"(\S)\s*[-–,]?\s+({MONTHS})\b.*$", r"\1", s, count=1, flags=re.I)
+    out = re.sub(r"\s+in observance of .*$", "", out, count=1, flags=re.I)
+    out = re.sub(r"\s+(through|via|by the) .*$", "", out, count=1, flags=re.I)
+    out = re.sub(r"\s+for the (spring|fall|summer) \d{4} semester\b", "", out, count=1, flags=re.I)
+    out = re.sub(r"\s+for the \d{4}[-–]\d{2,4} (school )?year.*$", "", out, count=1, flags=re.I)
+    out = re.sub(r"\s+quotation\b.*$", "", out, count=1, flags=re.I)
+    out = re.sub(r"[\s,.:-]+$", "", out, count=1).strip()
+    return out or s
+
+
+def _summary_part(item: dict) -> tuple[str, str]:
+    t = _clean_title(item["text"])
+    kind = next((k for k, rx in KINDS if rx.search(t)), "other")
+    if kind == "recognize":
+        return kind, _plain_case(_trim_tail(re.sub(r"^recognition of ", "", t, count=1, flags=re.I)))
+    if kind == "report":
+        rest = re.sub(r"\s*:.*$", "", _trim_tail(t), count=1)
+        return kind, ("a " if re.match(r"report on ", rest, re.I) else "the ") + _plain_case(rest)
+    if kind == "vote":
+        rest = _trim_tail(KINDS[1][1].sub("", t, count=1))
+        mou = re.match(r"memorandum of understanding (between .+? and (.+?)|with (.+?))( for .*)?$", rest, re.I)
+        if mou:
+            rest = "an agreement with " + (mou.group(2) or mou.group(3))
+        elif re.match(r"memorandum of understanding ", rest, re.I):
+            rest = re.sub(r"^memorandum of understanding ", "an agreement ", rest, count=1, flags=re.I)
+        elif re.match(r"purchase (for|of) ", rest, re.I):
+            rest = "buying " + re.sub(r"^purchase (for|of) ", "", rest, count=1, flags=re.I)
+        elif re.search(r" purchase$", rest, re.I):
+            return kind, "buying " + _plain_case(re.sub(r" purchase$", "", rest, count=1, flags=re.I)) + "s"
+        elif re.match(r"change order ", rest, re.I):
+            rest = "a " + rest
+        return kind, _plain_case(rest)
+    return kind, plain_item(item["text"])
+
+
+def _join_and(items: list[str]) -> str:
+    return "".join(items) if len(items) < 2 else f"{', '.join(items[:-1])} and {items[-1]}"
+
+
+def _count_word(n: int) -> str:
+    return NUMBERS[n] if n < len(NUMBERS) else str(n)
+
+
+def _clause(kind: str, subjects: list[str]) -> str:
+    n = len(subjects)
+    most = 3 if kind == "recognize" else 2  # recognitions are short names
+    named = subjects[:2] if n > most else list(subjects)
+    if len(named) > 1 and all(s.startswith("buying ") for s in named):
+        named = [s if i == 0 else s[7:] for i, s in enumerate(named)]
+    if n <= most:
+        more = _join_and(named)
+    elif kind == "recognize":
+        more = _join_and(named + [f"{_count_word(n - 2)} others"])
+    else:
+        more = f"{_count_word(n)} items, including {_join_and(named)}"
+    verb = {"recognize": "recognize", "vote": "vote on", "report": "hear"}.get(kind, "look at")
+    return f"{verb} {more}"
+
+
+def board_summary(meeting: dict, items) -> str:
+    """One paragraph for all checked items of one meeting, grouped by kind.
+    None in `items` means "just mention the meeting" (agenda not posted)."""
+    real = [it for it in items or [] if it]
+    if not real:
+        return f"{_intro(meeting)} The agenda will be posted on BoardBook."
+    groups: dict[str, list[str]] = {}
+    for it in real:
+        kind, subject = _summary_part(it)
+        if subject not in groups.setdefault(kind, []):
+            groups[kind].append(subject)
+    order = [k for k in ("recognize", "vote", "report", "other") if k in groups]
+    starts = ["Board members will", "They'll also", "Plus, they'll", "And they'll"]
+    sentences = [f"{starts[i]} {_clause(k, groups[k])}." for i, k in enumerate(order)]
+    long = " [SIMPLIFY: put this in your own words]" if any(len(s.split()) > 24 for s in sentences) else ""
+    return f"{_intro(meeting)} {' '.join(sentences)}{long}"
+
+
 def item_key(meeting: dict, item: dict | None) -> str:
     return f"{meeting['url']}#{item['number'] if item else 'meeting'}"

@@ -250,21 +250,25 @@ SIGN_OFFS = ["Have a great week, and go RedWolves!", "Have a great week, RedWolv
 
 
 def board_pick_lines(week: dict, picks) -> dict:
-    """Picked board items -> {key: line}, in agenda order. The first pick from a
-    meeting opens with the meeting time; the rest say "also"."""
-    from .board import board_line, item_key
+    """Picked board items -> {key: paragraph}, in agenda order. All picks from
+    one meeting share one summary paragraph (rgn.board.board_summary), so the
+    prompter can find and update it."""
+    from .board import board_summary, item_key
 
     picks = set(picks or [])
     out: dict[str, str] = {}
     for m in (week.get("news") or {}).get("board", []):
-        first = True
+        keys, items = [], []
         for it in (m.get("items") or []) or [None]:
             if it is not None and it.get("flagged"):
                 continue
             key = item_key(m, it)
             if key in picks:
-                out[key] = board_line(m, it, first)
-                first = False
+                keys.append(key)
+                items.append(it)
+        if keys:
+            line = board_summary(m, items)
+            out.update({k: line for k in keys})
     return out
 
 
@@ -379,7 +383,7 @@ def build_script(week: dict, board_picks=None, pasted=None) -> str:
             f"through {_long_date(brk['last'])}.",
             f"Classes start back up {_long_date(brk['back'])}.")
         anchor = 2 if anchor == 1 else 1
-    for line in board_pick_lines(week, board_picks).values():
+    for line in dict.fromkeys(board_pick_lines(week, board_picks).values()):
         say(anchor, line)
         anchor = 2 if anchor == 1 else 1
     # The anchor with the campus story also tosses to the weather.
