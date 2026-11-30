@@ -28,6 +28,8 @@ DISTRICT_BASE = "https://www.lajoyaisd.com"
 DISTRICT_CALENDAR_ID = 145985  # "LJISD Calendar" on the ParentSquare site
 BOARDBOOK_ORG = 3263
 BOARDBOOK_BASE = "https://meetings.boardbook.org"
+# Jimmy Carter ECHS public events on ParentSquare (iCalendar feed).
+CAMPUS_CALENDAR_ICS = "https://www.parentsquare.com/schools/50651/calendar.ics"
 
 # How the show writes the mascot (matches the weekly script doc).
 MASCOT = "RedWolves"

@@ -79,6 +79,7 @@ class TipSheet:
     closures: list[str]
     meetings: list[Meeting]
     notes: list[str]
+    campus_leads: list[Lead] = field(default_factory=list)  # Jimmy Carter ECHS calendar
 
 
 # ---------------------------------------------------------------- BoardBook
@@ -151,7 +152,7 @@ def _has_children(tr) -> bool:
 
 # ---------------------------------------------------------------- tip sheet
 
-def build(week: c.SchoolWeek, events: list[Event]) -> TipSheet:
+def build(week: c.SchoolWeek, events: list[Event], campus_events: list[Event] | None = None) -> TipSheet:
     sensitive = c.load_keywords("sensitive_keywords.txt")
     notes: list[str] = []
     leads: list[Lead] = []
@@ -195,9 +196,26 @@ def build(week: c.SchoolWeek, events: list[Event]) -> TipSheet:
                 meetings.append(Meeting(when=e.time, title=e.title, agenda_url=BOARD_PAGE, from_calendar_only=True))
     meetings.sort(key=lambda m: m.when)
 
-    if not leads:
-        notes.append("No district calendar events this week. Ask campus staff for school news.")
-    return TipSheet(leads=leads, closures=closures, meetings=meetings, notes=notes)
+    # Campus calendar: skip anything the district calendar already lists that day.
+    seen = {(l.title.lower(), l.date) for l in leads}
+    campus_leads = [
+        Lead(
+            when=e.when,
+            title=e.title,
+            url=e.url,
+            flagged=c.matches_any(f"{e.title} {e.description}", sensitive),
+            detail=e.description[:300],
+            date=e.start.isoformat(),
+            end=e.end.isoformat(),
+            time=c.fmt_time(e.time) if e.time else "",
+        )
+        for e in campus_events or []
+        if (e.title.lower(), e.start.isoformat()) not in seen
+    ]
+
+    if not leads and not campus_leads:
+        notes.append("No district or campus calendar events this week. Ask campus staff for school news.")
+    return TipSheet(leads=leads, closures=closures, meetings=meetings, notes=notes, campus_leads=campus_leads)
 
 
 def as_text(t: TipSheet) -> str:
@@ -213,6 +231,15 @@ def as_text(t: TipSheet) -> str:
             out.append(f"  {l.suggestion}")
         out.append(f"  Link: {l.url}")
     if not t.leads:
+        out.append("- (nothing listed)")
+    out += ["", "Jimmy Carter calendar (ParentSquare):"]
+    for l in t.campus_leads:
+        out.append(f"- {l.when}: {l.title}")
+        if l.detail:
+            out.append(f"  Details: {l.detail}")
+        if l.flagged:
+            out.append(f"  {l.suggestion}")
+    if not t.campus_leads:
         out.append("- (nothing listed)")
     if t.meetings:
         out += ["", "School board this week:"]
@@ -234,10 +261,11 @@ def main() -> None:
     ap.add_argument("--week", help="any date in the target week (default: next Monday)")
     args = ap.parse_args()
 
+    from .campus_calendar import fetch_events as campus_events
     from .district_calendar import school_week
 
     week, events = school_week(c.parse_week(args.week))
-    t = build(week, events)
+    t = build(week, events, campus_events(week.monday, week.monday + dt.timedelta(days=6)))
     text = as_text(t)
     (c.week_dir(week.monday) / "tip_sheet.txt").write_text(text + "\n", encoding="utf-8")
     print(text)

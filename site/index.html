@@ -208,15 +208,21 @@ footer p { margin: 4px 0; max-width: 80ch; }
       if (n.closures && n.closures.length) {
         news += `<h3 class="sub">No school</h3><ul class="leads">${n.closures.map((c) => `<li class="lead"><div><div class="title">${esc(c)}</div></div></li>`).join("")}</ul>`;
       }
-      news += `<h3 class="sub">District calendar leads</h3>`;
-      if (!n.leads || !n.leads.length) news += `<p class="empty">Nothing on the district calendar this week. Ask campus staff for school news.</p>`;
-      else news += `<ul class="leads">${n.leads.map((l) => `
+      const leadList = (list) => `<ul class="leads">${list.map((l) => `
         <li class="lead${l.flagged ? " flag" : ""}">
           <div><div class="when">${esc(l.when)}</div><div class="title">${esc(l.title)}${l.flagged ? `<span class="chip flag">See adviser</span>` : ""}</div></div>
-          <a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">Calendar entry ↗</a>
+          ${/^https:\/\//i.test(l.url || "") ? `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener">Calendar entry ↗</a>` : ""}
           ${l.detail ? `<div class="detail">${esc(l.detail)}</div>` : ""}
           ${l.flagged ? `<div class="flag-note">Sensitive topic. Do not write this one until you have talked with the adviser.</div>` : ""}
         </li>`).join("")}</ul>`;
+      news += `<h3 class="sub">District calendar leads</h3>`;
+      if (!n.leads || !n.leads.length) news += `<p class="empty">Nothing on the district calendar this week. Ask campus staff for school news.</p>`;
+      else news += leadList(n.leads);
+      if (n.campus_leads) {
+        news += `<h3 class="sub">Jimmy Carter calendar leads</h3>`;
+        if (!n.campus_leads.length) news += `<p class="empty">No public events on the Jimmy Carter ParentSquare calendar this week.</p>`;
+        else news += `<p class="intro" style="margin-top:0">From the campus calendar on ParentSquare. Check details with the front office before writing.</p>` + leadList(n.campus_leads);
+      }
       if (n.board && n.board.length) {
         boardMeetings = n.board;
         news += `<h3 class="sub">School board meets this week</h3>
@@ -259,7 +265,7 @@ footer p { margin: 4px 0; max-width: 80ch; }
     wx += `</section>`;
 
     const foot = `<footer>
-      <p>Sources: La Joya ISD district calendar (lajoyaisd.com), BoardBook public meetings, and the National Weather Service, plus any posts the team pastes in. The menu segment is made separately.</p>
+      <p>Sources: La Joya ISD district calendar (lajoyaisd.com), the Jimmy Carter ECHS calendar on ParentSquare, BoardBook public meetings, and the National Weather Service, plus any posts the team pastes in. The menu segment is made separately.</p>
       <p>The episode order: anchor open, show open, news (block 3), bumper, weather (block 5), bumper, student voices, menu (block 8), anchor close, outro.</p>
     </footer>`;
 

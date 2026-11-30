@@ -59,6 +59,18 @@ class EpisodeScript(unittest.TestCase):
         self.assertIn("[VERIFY: location]", self.script)
         self.assertNotIn("Board", self.script)
 
+    def test_campus_calendar_is_notes_only(self):
+        import copy
+        week = copy.deepcopy(WEEK)
+        week["news"]["campus_leads"] = [
+            {"when": "Wednesday, November 18 (all day)", "title": "TELPAS Benchmark", "flagged": False},
+            {"when": "Friday, November 20 (all day)", "title": "Lockdown drill", "flagged": True},
+        ]
+        script = build_script(week)
+        self.assertIn("[CAMPUS CALENDAR: Wednesday, November 18 (all day): TELPAS Benchmark.", script)
+        self.assertIn("[FLAGGED: Lockdown drill on the Jimmy Carter calendar.", script)
+        self.assertNotIn("TELPAS", " ".join(spoken_sentences(script)))
+
     def test_pasted_posts_are_notes_only(self):
         from rgn.episode import pasted_leads
         posts = [

@@ -386,6 +386,13 @@ def build_script(week: dict, board_picks=None, pasted=None) -> str:
     for line in dict.fromkeys(board_pick_lines(week, board_picks).values()):
         say(anchor, line)
         anchor = 2 if anchor == 1 else 1
+    # Campus calendar events are leads for the campus story, not reads.
+    for l in (week.get("news") or {}).get("campus_leads", []):
+        if l.get("flagged"):
+            add(f"[FLAGGED: {l['title']} on the Jimmy Carter calendar. See the adviser before covering this.]")
+        else:
+            add(f"[CAMPUS CALENDAR: {l['when']}: {l['title']}. Check with the front office, then add it below if it fits.]")
+        add("")
     # The anchor with the campus story also tosses to the weather.
     add(f"[ANCHOR {anchor}]")
     add("[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]")

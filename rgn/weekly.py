@@ -89,14 +89,30 @@ def collect(monday: dt.date) -> dict:
     except Exception as ex:
         data["menu"] = {"error": f"Menu failed: {ex}. Check {mn.SOURCE_URL}."}
 
+    campus: list = []
+    campus_note = ""
     try:
-        t = ev.build(week, events)
+        from .campus_calendar import fetch_events as campus_events
+
+        campus = campus_events(week.monday, week.monday + dt.timedelta(days=6))
+    except Exception as ex:  # ParentSquare down should not sink the whole doc
+        campus_note = f"Could not read the Jimmy Carter calendar on ParentSquare ({ex}). Check {c.CAMPUS_CALENDAR_ICS} by hand."
+
+    try:
+        t = ev.build(week, events, campus)
+        if campus_note:
+            t.notes.append(campus_note)
         data["news"] = {
             "closures": t.closures,
             "leads": [
                 {"when": l.when, "title": l.title, "url": l.url, "detail": l.detail, "flagged": bool(l.flagged),
                  "date": l.date, "end": l.end, "time": l.time}
                 for l in t.leads
+            ],
+            "campus_leads": [
+                {"when": l.when, "title": l.title, "url": l.url, "detail": l.detail, "flagged": bool(l.flagged),
+                 "date": l.date, "end": l.end, "time": l.time}
+                for l in t.campus_leads
             ],
             "board": [
                 {
@@ -206,6 +222,15 @@ def write_doc(data: dict, path: Path, pasted: list[dict] | None = None) -> None:
                 d.para("FLAGGED (sensitive topic): no draft. Adviser review before any coverage.", indent=2)
             d.para(l["url"], indent=2)
         if not n["leads"]:
+            d.para("(nothing listed)", indent=1)
+        d.para("Jimmy Carter calendar (ParentSquare)", bold=True)
+        for l in n.get("campus_leads", []):
+            d.para(f"{l['when']}: {l['title']}", indent=1)
+            if l["detail"]:
+                d.para(f"Details: {l['detail']}", indent=2)
+            if l["flagged"]:
+                d.para("FLAGGED (sensitive topic): no draft. Adviser review before any coverage.", indent=2)
+        if not n.get("campus_leads"):
             d.para("(nothing listed)", indent=1)
         if n["board"]:
             d.para("School board this week", bold=True)
