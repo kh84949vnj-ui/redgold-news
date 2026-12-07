@@ -139,3 +139,77 @@ class WeekOff(unittest.TestCase):
     def test_no_menu_and_a_holiday_sign_off(self):
         self.assertIn("[NO MENU THIS WEEK", self.script)
         self.assertIn("Have a safe and happy Thanksgiving, RedWolves!", self.script)
+
+
+class LastWeekRecap(unittest.TestCase):
+    """Monday's script looks back at last week before this week's news."""
+    RECAP = [
+        {"title": "Smash Bros Tournament", "date": "2026-11-10", "time": "4:00 PM", "source": "Jimmy Carter calendar", "flagged": False},
+        {"title": "Elementary District UIL Meet", "date": "2026-11-14", "time": "", "source": "district calendar", "flagged": False},
+    ]
+
+    def script(self, recap, last_pasted=None):
+        week = json.loads(json.dumps(WEEK))
+        week["news"]["recap"] = recap
+        return build_script(week, last_pasted=last_pasted)
+
+    def test_look_back_comes_before_this_weeks_news(self):
+        s = self.script(self.RECAP)
+        self.assertIn("First, a quick look back at last week. Last Tuesday was the Smash Bros Tournament, "
+                      "and Saturday was the Elementary District UIL Meet.", s)
+        self.assertIn("[ADD: how it went.", s)
+        self.assertIn("Now, here's what's coming up this week.", s)
+        self.assertLess(s.index("quick look back"), s.index("Now, here's what's coming up"))
+        self.assertLess(s.index("[CUE INTRO SEQUENCE]"), s.index("quick look back"))
+
+    def test_repeat_showings_are_one_story(self):
+        shows = [{"title": "Palmview High School Musical Public Show", "date": d, "time": "7:00 PM", "flagged": False}
+                 for d in ("2026-11-13", "2026-11-14", "2026-11-15")]
+        self.assertIn("The Palmview High School Musical ran Friday through Sunday.", self.script(shows))
+
+    def test_two_day_run_and_shows_continuing_this_week(self):
+        shows = [{"title": "Juarez Lincoln Musical Public Show", "date": d, "time": "7:00 PM", "flagged": False}
+                 for d in ("2026-11-13", "2026-11-14")]
+        self.assertIn("ran Friday and Saturday", self.script(shows))
+        ongoing = [{"title": "La Joya ISD Conjunto Showcase", "date": "2026-11-13", "time": "6:30 PM", "flagged": False}]
+        self.assertNotIn("quick look back", self.script(ongoing), "still on this week: it's in the news, not the look back")
+
+    def test_flagged_is_a_note_not_a_read(self):
+        s = self.script([dict(self.RECAP[0], flagged=True)])
+        self.assertIn("[FLAGGED: Smash Bros Tournament last week.", s)
+        self.assertNotIn("quick look back", s)
+
+    def test_look_back_stays_when_nothing_is_coming_up(self):
+        week = json.loads(json.dumps(WEEK))
+        week["news"]["recap"] = self.RECAP
+        week["news"]["leads"] = []
+        self.assertIn("quick look back at last week", build_script(week))
+
+    def test_no_recap_keeps_the_usual_opener(self):
+        self.assertNotIn("quick look back", self.script([]))
+
+    def test_last_weeks_pasted_posts_become_notes(self):
+        s = self.script([], [{"source": "Facebook", "headline": "Tree Lighting is Thursday!", "flagged": False}])
+        self.assertIn('[LAST WEEK, pasted on the Story Desk: "Tree Lighting is Thursday!"', s)
+
+
+class RecapSources(unittest.TestCase):
+    def test_recap_keeps_last_weeks_news_only(self):
+        import datetime as dt
+        from rgn.district_calendar import Event
+        from rgn.events import recap
+        mon = dt.date(2026, 12, 7)
+        def ev(title, d, end=None, time=True):
+            day = dt.date.fromisoformat(d)
+            t = dt.datetime.combine(day, dt.time(18)) if time else None
+            return Event(id=title, title=title, start=day, end=end or day, time=t, all_day=not time, description="", url="")
+        events = [ev("Winter Band Concert", "2026-12-01"),
+                  ev("Thanksgiving Break", "2026-12-02", time=False),            # closure
+                  ev("Substitute Appreciation Day", "2026-12-03", time=False),   # observance
+                  ev("Regular Board Meeting", "2026-12-03"),                     # board section
+                  ev("Art Show", "2026-12-04", end=dt.date(2026, 12, 8)),        # still on this week
+                  ev("Robotics Expo", "2026-12-09")]                             # this week
+        archived = {"news": {"campus_leads": [{"title": "Smash Bros Tournament", "date": "2026-12-01", "time": "4:00 PM"}],
+                             "leads": [{"title": "Winter Band Concert", "date": "2026-12-01", "time": "6:00 PM"}]}}
+        titles = [r["title"] for r in recap(mon, events, [], archived)]
+        self.assertEqual(titles, ["Smash Bros Tournament", "Winter Band Concert"])

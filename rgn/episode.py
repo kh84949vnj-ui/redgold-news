@@ -306,7 +306,51 @@ def pasted_notes(pasted) -> list[str]:
     return notes
 
 
-def build_script(week: dict, board_picks=None, pasted=None) -> str:
+def recap_parts(week: dict, last_pasted=None) -> tuple[list[str], list[str]]:
+    """Last week's look back -> (sentences to read, bracketed notes). Past tense only says
+    what the calendar knows (what happened, which day); results are for the reporters."""
+    rows = (week.get("news") or {}).get("recap") or []
+    notes = list(dict.fromkeys(f"[FLAGGED: {r['title']} last week. See the adviser before covering this.]" for r in rows if r.get("flagged")))
+    # A show that has more dates this week is still news, not a look back.
+    key = lambda t: re.sub(r"\W+", "", _show_name(t).lower())   # ignore spacing and punctuation
+    upcoming = {key(l["title"]) for l in (week.get("news") or {}).get("leads", [])}
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        name = _show_name(r["title"]) if r.get("time") else r["title"]
+        if r.get("flagged") or key(r["title"]) in upcoming:
+            continue
+        groups.setdefault(name, []).append(r)
+    bits = []
+    for i, (name, g) in enumerate(groups.items()):
+        the = name if name.lower().startswith("the ") else "the " + name
+        days = list(dict.fromkeys(DAY[_d(r["date"]).weekday()] for r in g))
+        if len(days) > 1:
+            span = f"{days[0]} and {days[1]}" if len(days) == 2 else f"{days[0]} through {days[-1]}"
+            bits.append(f"{the[0].upper() + the[1:]} ran {span}")
+        else:
+            bits.append(f"{'Last ' if i == 0 else ''}{days[0]} was {the}")
+    low = lambda b: "the" + b[3:] if b.startswith("The ") else b   # day names stay capitalized
+    say: list[str] = []
+    shown, extra = bits[:3], bits[3:]
+    if shown:
+        say.append("First, a quick look back at last week.")
+        say.append(shown[0] + (", and " + low(shown[1]) if len(shown) > 1 else "") + ".")
+        if len(shown) > 2:
+            say.append("Plus, " + low(shown[2]) + ".")
+        say.append("[ADD: how it went. Results, winners, or a quick quote from someone who was there.]")
+    if extra:
+        notes.append("[ALSO LAST WEEK: " + "; ".join(extra) + ".]")
+    for p in last_pasted or []:
+        src = p.get("source") or "a pasted post"
+        if p.get("flagged"):
+            notes.append(f"[FLAGGED: last week's post from {src}. See the adviser before covering this.]")
+        else:
+            head = p["headline"].replace("[", "(").replace("]", ")")
+            notes.append(f"[LAST WEEK, pasted on the Story Desk: \"{head}\" If it happened, add how it went.]")
+    return say, notes
+
+
+def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) -> str:
     import random
 
     rnd = random.Random(int(week["episode_date"].replace("-", "")))
@@ -339,6 +383,13 @@ def build_script(week: dict, board_picks=None, pasted=None) -> str:
     # reads the first half of the stories as one paragraph, hands off once,
     # and anchor 2 reads the rest. Each story is the calendar fact (linked to
     # the one before it) plus one plain line about why it matters.
+    # ---- Last week: a short look back before this week's news.
+    recap_say, recap_notes = recap_parts(week, last_pasted)
+    for note in recap_notes:
+        add(note)
+        add("")
+    # (The look back is read by anchor 1 at the top of the first news run, below.)
+
     for it in items:
         if it["kind"] == "flag":
             add(f"[{it['fact']}]")
@@ -347,6 +398,8 @@ def build_script(week: dict, board_picks=None, pasted=None) -> str:
         add(note)
         add("")
     reads = [it for it in items if it["kind"] == "read"]
+    if recap_say and not reads:  # nothing coming up: the look back stands on its own
+        say(1, *recap_say)
     half = (len(reads) + 1) // 2 if len(reads) > 2 else len(reads)
     runs = [reads[:half], reads[half:]]
     anchor = 1
@@ -355,7 +408,8 @@ def build_script(week: dict, board_picks=None, pasted=None) -> str:
     for ri, run in enumerate(runs):
         if not run:
             continue
-        parts = [pick(NEWS_STARTS)] if ri == 0 else [pick(HANDOFFS).format(other=1)]
+        start = "Now, here's what's coming up this week." if recap_say else pick(NEWS_STARTS)
+        parts = [*recap_say, start] if ri == 0 else [pick(HANDOFFS).format(other=1)]
         for k, it in enumerate(run):
             last = it is reads[-1]
             fact = linked_fact(it, prev, last) + (f" [{it['verify']}]" if it["verify"] else "")

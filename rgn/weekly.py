@@ -34,6 +34,7 @@ from .district_calendar import closures as find_closures, fetch_events, school_w
 
 BLACK = RGBColor(0, 0, 0)
 SITE_DIR = c.ROOT / "site"
+WEEKS_DIR = SITE_DIR / "weeks"  # one saved week.json per episode week (for next week's look back)
 PROMPTER_SCRIPT = c.ROOT / "prompter" / "scripts" / "current.json"
 
 
@@ -137,7 +138,34 @@ def collect(monday: dt.date) -> dict:
         }
     except Exception as ex:
         data["news"] = {"error": f"Tip sheet failed: {ex}. Check {c.DISTRICT_BASE}/calendar and {ev.BOARD_PAGE}."}
+
+    # Last week's stories, for a short look back on Monday.
+    if "error" not in data["news"]:
+        data["news"]["recap"] = last_week(monday)
     return data
+
+
+def last_week(monday: dt.date) -> list[dict]:
+    """Last week's events: fetched again, plus what last week's draft saved (feeds drop past events)."""
+    prev = monday - dt.timedelta(days=7)
+    events, campus = [], []
+    try:
+        events = fetch_events(prev, monday - dt.timedelta(days=1))
+    except Exception:
+        pass
+    try:
+        from .campus_calendar import fetch_events as campus_events
+        campus = campus_events(prev, monday - dt.timedelta(days=1))
+    except Exception:
+        pass
+    archived = None
+    saved = WEEKS_DIR / f"{prev.isoformat()}.json"
+    if saved.exists():
+        try:
+            archived = json.loads(saved.read_text(encoding="utf-8"))
+        except ValueError:
+            archived = None
+    return ev.recap(monday, events, campus, archived)
 
 
 # ---------------------------------------------------------------- doc
@@ -283,12 +311,17 @@ def run(monday: dt.date, board_picks_file: Path | None = None, pasted_file: Path
     (out / "week.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
     SITE_DIR.mkdir(exist_ok=True)
     shutil.copy(out / "week.json", SITE_DIR / "week.json")
+    # One saved copy per week, so next week's recap still has stories a feed has dropped.
+    WEEKS_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy(out / "week.json", WEEKS_DIR / f"{monday.isoformat()}.json")
 
     # Full episode script for the prompter (public sources only: district
     # calendar and NWS, with anchor names left as placeholders).
     from .episode import board_pick_lines, build_script
 
-    text = build_script(data, board_picks, pasted)
+    # Posts pasted on the Story Desk for last week's episode feed the look back.
+    last_pasted = load_pasted(c.week_dir(monday - dt.timedelta(days=7)) / "pasted_posts.json")
+    text = build_script(data, board_picks, pasted, last_pasted)
     (out / f"RGN Script {monday.isoformat()}.txt").write_text(text, encoding="utf-8")
     PROMPTER_SCRIPT.parent.mkdir(parents=True, exist_ok=True)
     PROMPTER_SCRIPT.write_text(json.dumps({

@@ -275,3 +275,57 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- last week's recap
+
+OBSERVANCE_TITLE = re.compile(r"\b(day|week|month|awareness)\b\s*$", re.I)
+
+
+def recap(monday: dt.date, events: list[Event], campus_events: list[Event] | None = None,
+          archived: dict | None = None) -> list[dict]:
+    """What happened last week (Mon-Sun before `monday`), for a short look back on Monday.
+
+    Sources, merged and de-duplicated by title and day:
+    - last week's district and campus calendar events (fetched again now);
+    - the leads saved with last week's draft (site/weeks/<last monday>.json), which
+      keeps stories that a feed has since dropped (ParentSquare removes past events).
+    Closures, board meetings and observance days are left out (not news to recap);
+    events that run into this week are left out too (they're in this week's news)."""
+    sensitive = c.load_keywords("sensitive_keywords.txt")
+    start = monday - dt.timedelta(days=7)
+    rows: list[dict] = []
+
+    def add(title: str, day: dt.date, end: dt.date, time: str, all_day: bool, text: str, source: str) -> None:
+        title = re.sub(r'(\w)"(\w)', r'\1" \2', re.sub(r"\s+", " ", title).strip())
+        if not title or not (start <= day < monday) or end >= monday:
+            return
+        if c.CLOSURE_RE.search(title) or re.search(r"\bboard (meeting|workshop)\b", title, re.I):
+            return
+        if all_day and OBSERVANCE_TITLE.search(title):
+            return
+        rows.append({"title": title, "date": day.isoformat(), "time": time, "source": source,
+                     "flagged": bool(c.matches_any(f"{title} {text}", sensitive))})
+
+    for e in events:
+        add(e.title, e.start, e.end, c.fmt_time(e.time) if e.time else "", e.all_day, e.description, "district calendar")
+    for e in campus_events or []:
+        add(e.title, e.start, e.end, c.fmt_time(e.time) if e.time else "", e.all_day, e.description, "Jimmy Carter calendar")
+    news = (archived or {}).get("news") or {}
+    for key, source in (("leads", "district calendar"), ("campus_leads", "Jimmy Carter calendar")):
+        for l in news.get(key) or []:
+            try:
+                d0 = dt.date.fromisoformat(l["date"])
+                d1 = dt.date.fromisoformat(l.get("end") or l["date"])
+            except (KeyError, ValueError):
+                continue
+            add(l.get("title", ""), d0, d1, l.get("time", ""), not l.get("time"), l.get("detail", ""), source)
+
+    seen: set[tuple[str, str]] = set()
+    out = []
+    for r in sorted(rows, key=lambda r: (r["date"], r["time"] or "")):
+        k = (r["title"].lower(), r["date"])
+        if k not in seen:
+            seen.add(k)
+            out.append(r)
+    return out
