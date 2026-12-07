@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-12-07",
   "episode_label": "Monday, December 7, 2026",
-  "generated": "2026-12-06T20:01-06:00",
-  "generated_label": "Sunday, December 6 at 8:01 PM",
+  "generated": "2026-12-07T09:54-06:00",
+  "generated_label": "Monday, December 7 at 9:54 AM",
   "school_days": [
     {
       "date": "2026-12-07",
@@ -31,10 +31,10 @@
   "weather": {
     "script": [
       "Let's take a look at this week's weather forecast!",
-      "We're starting the week off mild on Monday, with a high of 70 under mostly sunny skies.",
-      "Tuesday warms up to 75, and clouds roll in Wednesday, reaching 68.",
-      "The sun comes back out Thursday, with a high of 70.",
-      "And Friday stays mostly sunny, around 72, after a chilly start at 42.",
+      "We're starting the week off mild on Monday, with a high of 70 under sunny skies.",
+      "Tuesday warms up to 75, and clouds roll in Wednesday, reaching 69.",
+      "The sun comes back out Thursday, with a high of 71.",
+      "And Friday stays mostly sunny, around 73, after a chilly start at 43.",
       "Bundle up on those cold mornings, and have a great week, RedWolves!"
     ],
     "days": [
@@ -42,18 +42,18 @@
         "day": "Monday",
         "date": "2026-12-07",
         "high": 70,
-        "low": 55,
+        "low": 57,
         "rain": 1,
-        "conditions": "Mostly Sunny",
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
-        "observed": false
+        "observed": true
       },
       {
         "day": "Tuesday",
         "date": "2026-12-08",
         "high": 75,
-        "low": 48,
+        "low": 50,
         "rain": 0,
         "conditions": "Mostly Sunny",
         "available": true,
@@ -63,9 +63,9 @@
       {
         "day": "Wednesday",
         "date": "2026-12-09",
-        "high": 68,
-        "low": 54,
-        "rain": 8,
+        "high": 69,
+        "low": 56,
+        "rain": 9,
         "conditions": "Mostly Cloudy",
         "available": true,
         "extended": false,
@@ -74,9 +74,9 @@
       {
         "day": "Thursday",
         "date": "2026-12-10",
-        "high": 70,
-        "low": 48,
-        "rain": 5,
+        "high": 71,
+        "low": 50,
+        "rain": 3,
         "conditions": "Mostly Sunny",
         "available": true,
         "extended": false,
@@ -85,8 +85,8 @@
       {
         "day": "Friday",
         "date": "2026-12-11",
-        "high": 72,
-        "low": 42,
+        "high": 73,
+        "low": 43,
         "rain": 0,
         "conditions": "Mostly Sunny",
         "available": true,
@@ -94,10 +94,12 @@
         "observed": false
       }
     ],
-    "updated": "Sunday, December 6 at 7:45 PM",
+    "updated": "Monday, December 7 at 9:45 AM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": []
+    "notes": [
+      "Measured at McAllen, Miller International Airport (NWS weather station): Monday morning low."
+    ]
   },
   "menu": {
     "script": [
@@ -239,6 +241,57 @@
       "litigation",
       "termination",
       "personnel"
+    ],
+    "recap": [
+      {
+        "title": "Smash Bros Tournament",
+        "date": "2026-12-01",
+        "time": "",
+        "source": "Jimmy Carter calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Musical Public Show",
+        "date": "2026-12-04",
+        "time": "10:00 AM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-04",
+        "time": "7:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Elementary District UIL Meet",
+        "date": "2026-12-05",
+        "time": "",
+        "source": "Jimmy Carter calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Musical Public Show",
+        "date": "2026-12-05",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-05",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-06",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      }
     ]
   }
 }

@@ -1,0 +1,297 @@
+{
+  "episode_date": "2026-12-07",
+  "episode_label": "Monday, December 7, 2026",
+  "generated": "2026-12-07T09:54-06:00",
+  "generated_label": "Monday, December 7 at 9:54 AM",
+  "school_days": [
+    {
+      "date": "2026-12-07",
+      "day": "Monday"
+    },
+    {
+      "date": "2026-12-08",
+      "day": "Tuesday"
+    },
+    {
+      "date": "2026-12-09",
+      "day": "Wednesday"
+    },
+    {
+      "date": "2026-12-10",
+      "day": "Thursday"
+    },
+    {
+      "date": "2026-12-11",
+      "day": "Friday"
+    }
+  ],
+  "closures": [],
+  "prior_break": null,
+  "next_closures": [],
+  "weather": {
+    "script": [
+      "Let's take a look at this week's weather forecast!",
+      "We're starting the week off mild on Monday, with a high of 70 under sunny skies.",
+      "Tuesday warms up to 75, and clouds roll in Wednesday, reaching 69.",
+      "The sun comes back out Thursday, with a high of 71.",
+      "And Friday stays mostly sunny, around 73, after a chilly start at 43.",
+      "Bundle up on those cold mornings, and have a great week, RedWolves!"
+    ],
+    "days": [
+      {
+        "day": "Monday",
+        "date": "2026-12-07",
+        "high": 70,
+        "low": 57,
+        "rain": 1,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": true
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-08",
+        "high": 75,
+        "low": 50,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-09",
+        "high": 69,
+        "low": 56,
+        "rain": 9,
+        "conditions": "Mostly Cloudy",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-10",
+        "high": 71,
+        "low": 50,
+        "rain": 3,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Friday",
+        "date": "2026-12-11",
+        "high": 73,
+        "low": 43,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      }
+    ],
+    "updated": "Monday, December 7 at 9:45 AM",
+    "source": "National Weather Service, La Joya TX",
+    "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
+    "notes": [
+      "Measured at McAllen, Miller International Airport (NWS weather station): Monday morning low."
+    ]
+  },
+  "menu": {
+    "script": [
+      "Hey, RedWolves! Here's what's cookin' this week.",
+      "On Monday, breakfast is Assorted Cereal with Cracker. For lunch, it's Chicken Burger, plus Tater Tots and Burger Salad.",
+      "On Tuesday, breakfast is Bacon, Egg and Cheese Biscuit. For lunch, it's Popcorn Chicken with Dinner Roll, plus Mashed Potato with Gravy and Carrot Coins.",
+      "On Wednesday, breakfast is Pancakes with Sausage Links. For lunch, it's Walking Taco, plus Charro Beans, Queso Blanco and Taco Salad.",
+      "On Thursday, breakfast is French Toast Sticks. For lunch, it's Beef Steak Finger with Biscuit Carrot Coins, plus Broccoli with Queso.",
+      "On Friday, breakfast is Bacon Egg and Cheese Taco. For lunch, it's Pizza with Wings, plus Baby Carrots and Garden Salad.",
+      "Enjoy your meals, RedWolves!"
+    ],
+    "notes": [],
+    "source": "La Joya ISD Child Nutrition (High School menu)",
+    "source_url": "https://www.lajoyaisdcns.com/index.php?sid=0208131445498761&page=menus"
+  },
+  "news": {
+    "closures": [],
+    "leads": [
+      {
+        "when": "Monday, December 7, 6:00 PM",
+        "title": "La Joya High School Orchestra Concert",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=5kg1eggcdurhj10usvub10jdgs%40google.com&calIDref=145985&feedID=6400&uid=5kg1eggcdurhj10usvub10jdgs%40google.com&did=03944bd33e5808cb20f7efcf3359a70907bcffed&eventDate=2026-12-08&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-07",
+        "end": "2026-12-07",
+        "time": "6:00 PM"
+      },
+      {
+        "when": "Tuesday, December 8, 6:00 PM",
+        "title": "JFK Elementary Christmas Program",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=46qm7u0lmq8hhk7qdql8vutqrt%40google.com&calIDref=145985&feedID=6400&uid=46qm7u0lmq8hhk7qdql8vutqrt%40google.com&did=2b97255a5b3394f4c01d702ad7e434a520a5def6&eventDate=2026-12-09&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-08",
+        "end": "2026-12-08",
+        "time": "6:00 PM"
+      },
+      {
+        "when": "Wednesday, December 9, 6:30 PM",
+        "title": "Juarez Lincoln High School Choir Winter Program",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=3rcoi4tji8as5t4n8uqr8480o2%40google.com&calIDref=145985&feedID=6400&uid=3rcoi4tji8as5t4n8uqr8480o2%40google.com&did=e339d6be846ac7cd5306ba6bc07a13ffdd9f5d1d&eventDate=2026-12-10&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-09",
+        "end": "2026-12-09",
+        "time": "6:30 PM"
+      },
+      {
+        "when": "Thursday, December 10, 6:30 PM",
+        "title": "La Joya High School Winter Band Concert",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=4mma68lqm42k9fmboj7lcco6d4%40google.com&calIDref=145985&feedID=6400&uid=4mma68lqm42k9fmboj7lcco6d4%40google.com&did=7282fb7aef716c6c4b067d631ceb5f0b99f70a1f&eventDate=2026-12-11&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-10",
+        "end": "2026-12-10",
+        "time": "6:30 PM"
+      },
+      {
+        "when": "Friday, December 11, 7:00 PM",
+        "title": "Palmview High School \"Little Shop of Horror\"Theatre Musical Public Show (Palmview High School Black Box)",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=6tckjnpkcuceiu62hsqalmfg2c%40google.com&calIDref=145985&feedID=6400&uid=6tckjnpkcuceiu62hsqalmfg2c%40google.com&did=4fcbaf68850c3159ce3ccee66da397cbc708c1cc&eventDate=2026-12-12&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-11",
+        "end": "2026-12-11",
+        "time": "7:00 PM"
+      },
+      {
+        "when": "Saturday, December 12, 2:00 PM",
+        "title": "Palmview High School \"Little Shop of Horror\"Theatre Musical Public Show (Palmview High School Black Box)",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=5v6tdinsniidd5p21e1726fpum%40google.com&calIDref=145985&feedID=6400&uid=5v6tdinsniidd5p21e1726fpum%40google.com&did=119cbf1321adec3c46fb91baa84b8ac7558b74d3&eventDate=2026-12-12&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-12",
+        "end": "2026-12-12",
+        "time": "2:00 PM"
+      },
+      {
+        "when": "Saturday, December 12, 7:00 PM",
+        "title": "Palmview High School \"Little Shop of Horror\"Theatre Musical Public Show (Palmview High School Black Box)",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=712o73vchq7eekq55s1o6cbr14%40google.com&calIDref=145985&feedID=6400&uid=712o73vchq7eekq55s1o6cbr14%40google.com&did=6c9ed05300ed249f39c9f7fb5e751f83d1122857&eventDate=2026-12-13&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-12",
+        "end": "2026-12-12",
+        "time": "7:00 PM"
+      },
+      {
+        "when": "Sunday, December 13, 2:00 PM",
+        "title": "Palmview High School \"Little Shop of Horror\"Theatre Musical Public Show (Palmview High School Black Box)",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=7i8k7u75polqltdvhdqnachio8%40google.com&calIDref=145985&feedID=6400&uid=7i8k7u75polqltdvhdqnachio8%40google.com&did=27eea631379e031b3541407870a6b4ba10af5024&eventDate=2026-12-13&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-13",
+        "end": "2026-12-13",
+        "time": "2:00 PM"
+      }
+    ],
+    "campus_leads": [],
+    "board": [],
+    "board_page": "https://meetings.boardbook.org/Public/Organization/3263",
+    "calendar_page": "https://www.lajoyaisd.com/calendar",
+    "notes": [],
+    "sensitive_keywords": [
+      "suicide",
+      "self-harm",
+      "self harm",
+      "mental health",
+      "crisis",
+      "depression",
+      "bullying",
+      "abuse",
+      "assault",
+      "violence",
+      "harassment",
+      "sexual",
+      "trafficking",
+      "overdose",
+      "fentanyl",
+      "drug",
+      "alcohol",
+      "vaping",
+      "vape",
+      "grief",
+      "memorial",
+      "death",
+      "in memory",
+      "condolence",
+      "eating disorder",
+      "threat",
+      "lockdown",
+      "shooting",
+      "weapon",
+      "intruder",
+      "investigation",
+      "arrest",
+      "lawsuit",
+      "litigation",
+      "termination",
+      "personnel"
+    ],
+    "recap": [
+      {
+        "title": "Smash Bros Tournament",
+        "date": "2026-12-01",
+        "time": "",
+        "source": "Jimmy Carter calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Musical Public Show",
+        "date": "2026-12-04",
+        "time": "10:00 AM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-04",
+        "time": "7:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Elementary District UIL Meet",
+        "date": "2026-12-05",
+        "time": "",
+        "source": "Jimmy Carter calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Musical Public Show",
+        "date": "2026-12-05",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-05",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-06",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      }
+    ]
+  }
+}
