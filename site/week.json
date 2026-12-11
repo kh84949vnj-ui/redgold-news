@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-12-14",
   "episode_label": "Monday, December 14, 2026",
-  "generated": "2026-12-11T15:52-06:00",
-  "generated_label": "Friday, December 11 at 3:52 PM",
+  "generated": "2026-12-11T15:56-06:00",
+  "generated_label": "Friday, December 11 at 3:56 PM",
   "school_days": [
     {
       "date": "2026-12-14",
@@ -95,7 +95,7 @@
         "observed": false
       }
     ],
-    "updated": "Friday, December 11 at 3:45 PM",
+    "updated": "Friday, December 11 at 3:30 PM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
     "notes": [
