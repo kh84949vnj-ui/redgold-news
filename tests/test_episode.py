@@ -212,6 +212,20 @@ class CarterHook(unittest.TestCase):
         self.assertIn("happening at Jimmy Carter", self.script([lead]))
 
 
+class CarterNews(unittest.TestCase):
+    def test_carter_reads_fill_the_campus_slot(self):
+        from unittest import mock
+        week = json.loads(json.dumps(WEEK))
+        week["prior_break"] = None
+        week["next_closures"] = []
+        week["news"]["campus_leads"] = []
+        with mock.patch("rgn.episode.carter_reads", return_value=["A.", "B.", "C."]):
+            s = build_script(week)
+        self.assertIn("A. B. C.", s)
+        self.assertNotIn("[ADD CAMPUS STORY", s)
+        self.assertIn("busy week here at Jimmy Carter", s)
+
+
 class LookBackOff(unittest.TestCase):
     def test_listed_week_has_no_look_back(self):
         week = json.loads(json.dumps(WEEK))

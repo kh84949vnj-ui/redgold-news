@@ -350,6 +350,15 @@ def recap_parts(week: dict, last_pasted=None) -> tuple[list[str], list[str]]:
     return say, notes
 
 
+def carter_reads(episode_date: str) -> list[str]:
+    """Jimmy Carter stories the adviser wrote for this episode week
+    (data/carter_news.json: {"YYYY-MM-DD": ["read", ...]}). They fill the campus story slot."""
+    path = c.DATA_DIR / "carter_news.json"
+    if not path.exists():
+        return []
+    return [r for r in json.loads(path.read_text(encoding="utf-8")).get(episode_date, []) if r.strip()]
+
+
 def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) -> str:
     import random
 
@@ -360,7 +369,8 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     brk = next_break(week)
     items = news_items(week)
     # The "busy week" hook goes by Jimmy Carter's own calendar, not the district's.
-    carter = (week.get("news") or {}).get("campus_leads") or []
+    carter_say = carter_reads(week.get("episode_date", ""))
+    carter = ((week.get("news") or {}).get("campus_leads") or []) + carter_say
 
     def say(anchor: int, *lines: str) -> None:
         add(f"[ANCHOR {anchor}]")
@@ -455,7 +465,10 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         add("")
     # The anchor with the campus story also tosses to the weather.
     add(f"[ANCHOR {anchor}]")
-    add("[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]")
+    if carter_say:
+        add(" ".join(carter_say))
+    else:
+        add("[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]")
     add(pick(WEATHER_TOSS))
     add("")
 
