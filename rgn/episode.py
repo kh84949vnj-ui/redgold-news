@@ -353,6 +353,7 @@ def recap_parts(week: dict, last_pasted=None) -> tuple[list[str], list[str]]:
 def week_settings(episode_date: str) -> dict:
     """Adviser settings for one episode week (data/week_settings.json):
     district_news: false drops the district calendar reads (a short episode);
+    placeholders: false takes out the [VERIFY ...] and [ADD ...] notes;
     break_next_week: "Christmas Break" says it's the last week before a break
     the district calendar doesn't list."""
     path = c.DATA_DIR / "week_settings.json"
@@ -556,7 +557,10 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         say(1, "That's it for this week's RGN.", reminder)
         say(2, "Thanks for watching.", pick(SIGN_OFFS))
     add("[CUE OUTRO]")
-    return "\n".join(out).strip() + "\n"
+    text = "\n".join(out).strip() + "\n"
+    if ov.get("placeholders") is False:  # clean read: no [VERIFY ...] or [ADD ...] notes
+        text = re.sub(r"[ \t]*\[(?:VERIFY|ADD)\b[^\]]*\]", "", text)
+    return text
 
 
 def main() -> None:

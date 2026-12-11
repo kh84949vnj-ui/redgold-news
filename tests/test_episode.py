@@ -242,6 +242,18 @@ class WeekSettings(unittest.TestCase):
         self.assertNotIn("[VERIFY: location]", s)
 
 
+class NoPlaceholders(unittest.TestCase):
+    def test_verify_and_add_notes_come_out(self):
+        from unittest import mock
+        week = json.loads(json.dumps(WEEK))
+        with mock.patch("rgn.episode.week_settings", return_value={"placeholders": False}):
+            s = build_script(week)
+        self.assertNotIn("[VERIFY", s)
+        self.assertNotIn("[ADD", s)
+        self.assertIn("[ANCHOR 1]", s)
+        self.assertIn("[CUE OUTRO]", s)
+
+
 class LookBackOff(unittest.TestCase):
     def test_listed_week_has_no_look_back(self):
         week = json.loads(json.dumps(WEEK))
