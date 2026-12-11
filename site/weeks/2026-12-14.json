@@ -1,0 +1,468 @@
+{
+  "episode_date": "2026-12-14",
+  "episode_label": "Monday, December 14, 2026",
+  "generated": "2026-12-11T15:32-06:00",
+  "generated_label": "Friday, December 11 at 3:32 PM",
+  "school_days": [
+    {
+      "date": "2026-12-14",
+      "day": "Monday"
+    },
+    {
+      "date": "2026-12-15",
+      "day": "Tuesday"
+    },
+    {
+      "date": "2026-12-16",
+      "day": "Wednesday"
+    },
+    {
+      "date": "2026-12-17",
+      "day": "Thursday"
+    },
+    {
+      "date": "2026-12-18",
+      "day": "Friday"
+    }
+  ],
+  "closures": [],
+  "prior_break": null,
+  "next_closures": [],
+  "weather": {
+    "script": [
+      "Let's take a look at this week's weather forecast!",
+      "We're starting the week off cool on Monday, with a high of 64 under sunny skies.",
+      "Tuesday warms up to 68, after a chilly start at 42.",
+      "Wednesday warms up to 75.",
+      "Thursday brings a 20 percent chance of rain showers, with a high of 72.",
+      "And Friday brings a 29 percent chance of rain, topping out at 72.",
+      "Bundle up on those cold mornings, and have a great week, RedWolves!"
+    ],
+    "days": [
+      {
+        "day": "Monday",
+        "date": "2026-12-14",
+        "high": 64,
+        "low": 51,
+        "rain": 1,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-15",
+        "high": 68,
+        "low": 42,
+        "rain": 0,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-16",
+        "high": 75,
+        "low": 44,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-17",
+        "high": 72,
+        "low": 56,
+        "rain": 20,
+        "conditions": "Slight Chance Rain Showers",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Friday",
+        "date": "2026-12-18",
+        "high": 72,
+        "low": 58,
+        "rain": 29,
+        "conditions": "cloudy with a chance of showers",
+        "available": true,
+        "extended": true,
+        "observed": false
+      }
+    ],
+    "updated": "Friday, December 11 at 3:18 PM",
+    "source": "National Weather Service, La Joya TX",
+    "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
+    "notes": [
+      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
+    ]
+  },
+  "menu": {
+    "script": [
+      "Hey, RedWolves! Here's what's cookin' this week.",
+      "On Monday, breakfast is Hawaiian Sandwich. For lunch, it's Pulled Pork Burger, plus Ranch Style Beans, Onion Rings and Burger Salad.",
+      "On Tuesday, breakfast is Kolache. For lunch, it's Cherry Blossom Chicken with Fried Rice and Egg Roll, plus Carrot Coins and Broccoli with Queso.",
+      "On Wednesday, breakfast is Buttery Maple Waffle. For lunch, it's Chicken Drumstick with Dinner Roll, plus Mashed Potato with Gravy and Golden Corn.",
+      "On Thursday, breakfast is Pancake on a Stick. For lunch, it's Chili and Cheese Hot Dog, plus Tater Tots and Carrot C0ins.",
+      "On Friday, breakfast is Assorted Cereal with Cracker. For lunch, it's Pizza with Wings, plus Baby Carrots, Garden Salad and Christmas Cracker.",
+      "Enjoy your meals, RedWolves!"
+    ],
+    "notes": [],
+    "source": "La Joya ISD Child Nutrition (High School menu)",
+    "source_url": "https://www.lajoyaisdcns.com/index.php?sid=0208131445498761&page=menus"
+  },
+  "news": {
+    "closures": [],
+    "leads": [
+      {
+        "when": "Monday, December 14, 6:30 PM",
+        "title": "Palmview High School Choir Concert",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=060f2v1bmgap8g0n7bgdt8fuv1%40google.com&calIDref=145985&feedID=6400&uid=060f2v1bmgap8g0n7bgdt8fuv1%40google.com&did=4929b1741abb7e056d51e5f091570b9a240da2f6&eventDate=2026-12-15&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-14",
+        "end": "2026-12-14",
+        "time": "6:30 PM"
+      },
+      {
+        "when": "Tuesday, December 15, 6:30 PM",
+        "title": "Juarez Lincoln High School Band Concert",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=6bt6db56mk412qqvhp01nkq2mq%40google.com&calIDref=145985&feedID=6400&uid=6bt6db56mk412qqvhp01nkq2mq%40google.com&did=408c84c4ecb425d5df1487dc30db1658a7d19b48&eventDate=2026-12-16&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-15",
+        "end": "2026-12-15",
+        "time": "6:30 PM"
+      },
+      {
+        "when": "Wednesday, December 16, 6:30 PM",
+        "title": "Palmview High School Band Concert",
+        "url": "https://www.lajoyaisd.com/event_view?event_id=1blf9kun6g5mhdhlad96ag14a6%40google.com&calIDref=145985&feedID=6400&uid=1blf9kun6g5mhdhlad96ag14a6%40google.com&did=6e3b9d2c954ac3b58a6173413c2458066ab99592&eventDate=2026-12-17&feed_type=ics",
+        "detail": "",
+        "flagged": false,
+        "date": "2026-12-16",
+        "end": "2026-12-16",
+        "time": "6:30 PM"
+      }
+    ],
+    "campus_leads": [],
+    "board": [
+      {
+        "when": "Wednesday, December 16, 6:00 PM",
+        "title": "Public Hearing on the La Joya Independent School District's Financial Integrity Rating System of Texas (F.I.R.S.T.) Report for 2025-2026 Fiscal Year Ending 2025 and Regular Meeting",
+        "url": "https://meetings.boardbook.org/Public/Agenda/3263?meeting=769718",
+        "posted": "December 10, 2026",
+        "agenda_pending": false,
+        "items": [
+          {
+            "number": "5.1",
+            "text": "Public Hearing on the La Joya Independent School District's Financial Integrity Rating System of Texas (F.I.R.S.T.) Report for 2025-2026 Fiscal Year Ending 2025, presented by Ms. Mirgitt Crespo, Chief of Business, Financ...",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "6.1",
+            "text": "Questions & Answers",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "7.1",
+            "text": "Recognition of a Bus Driver, Kareena Castillo, Bus 97 for Outstanding Response to a Transportation Safety Incident, presented by Mr. Efrain Matamoros, Deputy Chief of Operations & Infrastructure",
+            "flagged": false,
+            "student_interest": true
+          },
+          {
+            "number": "8.1",
+            "text": "Goal 4: CTE Transformation Plan Aligned to GPMs for Goal 4, presented by Dr. Derek Little, Deputy Superintendent",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.2",
+            "text": "Lone Star Governance Time Use Tracker Reports - November 18 & December 2, 2026, presented by Mr. Celso Gomez Jr., School Board Secretary",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.3",
+            "text": "Discussion & Action of the Revised Superintendent Guardrails and Guardrail Progress Measures, presented by M\u00f3nica Barnes, TEA Director of Board Coaching & Development",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.3.1",
+            "text": "Approval of Revised Superintendent Guardrails and Guardrail Progress Measures, Item Lead: Dr. Derek Little, Deputy Superintendent",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.4",
+            "text": "Discussion & Action on the La Joya ISD Board Operating Procedures, presented by M\u00f3nica Barnes, TEA Director of Board Coaching & Development",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.4.1",
+            "text": "Approval of the La Joya ISD Board Operating Procedures Manual, Item Lead: Dr. Derek Little, Deputy Superintendent",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "8.5",
+            "text": "Monthly TEA Conservator's Report, presented by Dr. Sylvia Ibarra, TEA Conservator",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "9.1",
+            "text": "State of the Budget and 2027-2028 Budget Priorities, presented by Ms. Mirgitt Crespo, Chief of Business, Finance & Administrative Services",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "9.2",
+            "text": "Update on Insurance Status for the District, presented by Ms. Mirgitt Crespo, Chief of Business, Finance & Administrative Services",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.1.1",
+            "text": "Approval of Contract Extension for Sports Officials Payment Processing Services CSP",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.1.2",
+            "text": "Approval of MOU between Buckner and Family Services, Inc. (BCFS) and La Joya ISD Texas Afterschool Centers on Education (ACE) Program",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.1.3",
+            "text": "Approval of MOU between South Texas College and La Joya ISD Texas ACE to Support the Districts Texas Afterschool Centers on Education (Texas ACE) Program",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.1.4",
+            "text": "Approval of Career and Technical Education (CTE) Program Transformation Recommendations",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.3.1",
+            "text": "Approval of Investments/Investment Earnings as of September 30, 2026",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.3.2",
+            "text": "Approval of October 2026 Tax Collectors' Report",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.3.3",
+            "text": "Approval of 2026 Tax Roll Totals",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.3.4",
+            "text": "Approval of November 2026 Open Period Budget Transfer Amendme nts",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.4.1",
+            "text": "Approval of Resolution #2026-08 Adopting Texas AI Standards, Designating the District AI Risk Officer, Requiring Annual AI and Cybersecurity Training, and Affirming the District's AI Vision and Guiding Principles",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.4.2",
+            "text": "Approval of the Purchase of Technology Server through Purchasing Cooperatives",
+            "flagged": false,
+            "student_interest": true
+          },
+          {
+            "number": "10.4.3",
+            "text": "Approval of Region One-ORION (One Regional Interconnected Optical Network)",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.5.1",
+            "text": "Approval of Report on Goal 4: CTE Transformation Plan Aligned to GPMs for Goal 4",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.5.2",
+            "text": "Approval of the Lone Star Governance Time Use Tracker Reports - November 18, 2026 & December 2, 2026",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.6.1",
+            "text": "Approval of Mail Processing Services CSP #2027-14",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "10.6.2",
+            "text": "Approval of Fire Sprinkler System Repairs CSP #2026-94",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "13.1",
+            "text": "Consider and Take Action on Administration's Recommendation to Implement Program Changes for Campus Closures (Chavez MS, Perez ES, Paredes ES, and Salinas MS) and Campus Restart (Mendiola ES), Item Lead: Dr. Derek Little...",
+            "flagged": false,
+            "student_interest": true
+          },
+          {
+            "number": "13.2",
+            "text": "Consider and Take Possible Action to Terminate the Exclusive Insurance Agent and Professional Services Agreement with Ruth Villarreal Insurance, LLC: Under Section 12.1 of the agreement, authorize payment of liquidated d...",
+            "flagged": true,
+            "student_interest": false
+          },
+          {
+            "number": "13.3",
+            "text": "Consider and Take Action on Recommended Changes to Policies DC (Local) and DFFB (Local), Item Lead: Mr. Efrain Garza, Chief of Human Capital & Talent Development",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "13.4",
+            "text": "Approval of Non-Business Days Resolution 2026-07, Item Lead: Mr. Efrain Garza, Chief of Human Capital & Talent Development",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "13.5",
+            "text": "Consider and Take Possible Action to Propose Mid-Contract Terminations for Good Cause, Item Lead: Mr. Efrain Garza, Chief of Human Capital & Talent Development",
+            "flagged": true,
+            "student_interest": false
+          },
+          {
+            "number": "13.6",
+            "text": "Consider and Take Possible Action to Propose and Finalize Contract Terminations and Authorize Superintendent to Pursue Sanctions for Contract Abandonment, Item Lead: Mr. Efrain Garza, Chief of Human Capital & Talent Deve...",
+            "flagged": true,
+            "student_interest": false
+          },
+          {
+            "number": "14.1",
+            "text": "December 21, 2026 - January 1, 2027: School Holiday; Central Administration will be closed, and there will be no classes for students",
+            "flagged": false,
+            "student_interest": false
+          },
+          {
+            "number": "14.2",
+            "text": "January 20, 2027: Regular Board Meeting",
+            "flagged": false,
+            "student_interest": false
+          }
+        ]
+      }
+    ],
+    "board_page": "https://meetings.boardbook.org/Public/Organization/3263",
+    "calendar_page": "https://www.lajoyaisd.com/calendar",
+    "notes": [],
+    "sensitive_keywords": [
+      "suicide",
+      "self-harm",
+      "self harm",
+      "mental health",
+      "crisis",
+      "depression",
+      "bullying",
+      "abuse",
+      "assault",
+      "violence",
+      "harassment",
+      "sexual",
+      "trafficking",
+      "overdose",
+      "fentanyl",
+      "drug",
+      "alcohol",
+      "vaping",
+      "vape",
+      "grief",
+      "memorial",
+      "death",
+      "in memory",
+      "condolence",
+      "eating disorder",
+      "threat",
+      "lockdown",
+      "shooting",
+      "weapon",
+      "intruder",
+      "investigation",
+      "arrest",
+      "lawsuit",
+      "litigation",
+      "termination",
+      "personnel"
+    ],
+    "recap": [
+      {
+        "title": "La Joya High School Orchestra Concert",
+        "date": "2026-12-07",
+        "time": "6:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "JFK Elementary Christmas Program",
+        "date": "2026-12-08",
+        "time": "6:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Choir Winter Program",
+        "date": "2026-12-09",
+        "time": "6:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "La Joya High School Winter Band Concert",
+        "date": "2026-12-10",
+        "time": "6:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-11",
+        "time": "7:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-12",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School \"Little Shop of Horror\" Theatre Musical Public Show (Palmview High School Black Box)",
+        "date": "2026-12-13",
+        "time": "2:00 PM",
+        "source": "district calendar",
+        "flagged": false
+      }
+    ]
+  }
+}
