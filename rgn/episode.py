@@ -350,6 +350,17 @@ def recap_parts(week: dict, last_pasted=None) -> tuple[list[str], list[str]]:
     return say, notes
 
 
+def week_settings(episode_date: str) -> dict:
+    """Adviser settings for one episode week (data/week_settings.json):
+    district_news: false drops the district calendar reads (a short episode);
+    break_next_week: "Christmas Break" says it's the last week before a break
+    the district calendar doesn't list."""
+    path = c.DATA_DIR / "week_settings.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8")).get(episode_date, {})
+
+
 def carter_reads(episode_date: str) -> list[str]:
     """Jimmy Carter stories the adviser wrote for this episode week
     (data/carter_news.json: {"YYYY-MM-DD": ["read", ...]}). They fill the campus story slot."""
@@ -368,6 +379,11 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     add = out.append
     brk = next_break(week)
     items = news_items(week)
+    ov = week_settings(week.get("episode_date", ""))
+    if ov.get("district_news") is False:
+        items = []
+    if not brk and ov.get("break_next_week"):
+        brk = {"reason": ov["break_next_week"], "manual": True}
     # The "busy week" hook goes by Jimmy Carter's own calendar, not the district's.
     carter_say = carter_reads(week.get("episode_date", ""))
     carter = ((week.get("news") or {}).get("campus_leads") or []) + carter_say
@@ -380,6 +396,8 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     # ---- Anchor open: both anchors, a hook from the calendar, a preview.
     if week.get("prior_break"):
         hook = f"Welcome back from {week['prior_break']}. We hope you got some rest."
+    elif brk and brk.get("manual"):
+        hook = f"It's the last week before {brk['reason']}!"
     elif brk:
         hook = f"It's the last week before {brk['reason']}, and we have a lot to cover."
     elif len(carter) >= 3:
@@ -447,7 +465,7 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     if (cl := closures_line(week)):
         say(anchor, cl)
         anchor = 2 if anchor == 1 else 1
-    if brk:
+    if brk and not brk.get("manual"):
         say(anchor, "Mark your calendars.",
             f"Next week is {brk['reason']}, so there's no school {_long_date(brk['first'])}, "
             f"through {_long_date(brk['last'])}.",
@@ -466,7 +484,9 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     # The anchor with the campus story also tosses to the weather.
     add(f"[ANCHOR {anchor}]")
     if carter_say:
-        add(" ".join(carter_say))
+        tail = ([f"And mark your calendars: this is the last week before {brk['reason']}."]
+                if brk and brk.get("manual") else [])
+        add(" ".join(carter_say + tail))
     else:
         add("[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]")
     add(pick(WEATHER_TOSS))
@@ -514,6 +534,13 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         say(1, "That's it for this week's RGN.", "Enjoy the time off with your family.")
         say(2, "Thanks for watching.",
             f"Have a safe and happy {holiday}, RedWolves!" if holiday else "Have a safe and happy break, RedWolves!")
+    elif brk and brk.get("manual"):
+        holiday = re.sub(r"\s*break$", "", brk["reason"], flags=re.I).strip()
+        say(1, "That's it for this week's RGN.",
+            f"Remember, there's no school next week for {brk['reason']}. [VERIFY: the day classes start back up]")
+        say(2, "Thanks for watching.",
+            "Merry Christmas and happy holidays, RedWolves!" if holiday.lower() == "christmas"
+            else f"Have a safe and happy {holiday or 'break'}, RedWolves!")
     elif brk:
         say(1, "That's it for this week's RGN.",
             f"Remember, there's no school next week for {brk['reason']}.",

@@ -226,6 +226,22 @@ class CarterNews(unittest.TestCase):
         self.assertIn("busy week here at Jimmy Carter", s)
 
 
+class WeekSettings(unittest.TestCase):
+    def test_short_episode_before_a_break(self):
+        from unittest import mock
+        week = json.loads(json.dumps(WEEK))
+        week["prior_break"] = None
+        week["next_closures"] = []
+        with mock.patch("rgn.episode.week_settings", return_value={"district_news": False, "break_next_week": "Christmas Break"}), \
+             mock.patch("rgn.episode.carter_reads", return_value=["Carter news."]):
+            s = build_script(week)
+        self.assertIn("It's the last week before Christmas Break!", s)
+        self.assertIn("Carter news. And mark your calendars: this is the last week before Christmas Break.", s)
+        self.assertIn("no school next week for Christmas Break", s)
+        self.assertIn("Merry Christmas", s)
+        self.assertNotIn("[VERIFY: location]", s)
+
+
 class LookBackOff(unittest.TestCase):
     def test_listed_week_has_no_look_back(self):
         week = json.loads(json.dumps(WEEK))
