@@ -193,6 +193,35 @@ class LastWeekRecap(unittest.TestCase):
         self.assertIn('[LAST WEEK, pasted on the Story Desk: "Tree Lighting is Thursday!"', s)
 
 
+class CarterHook(unittest.TestCase):
+    """The open talks about Jimmy Carter, and only says "busy" when Carter's calendar is."""
+    def script(self, campus):
+        week = json.loads(json.dumps(WEEK))
+        week["prior_break"] = None
+        week["next_closures"] = []
+        week["news"]["campus_leads"] = campus
+        return build_script(week)
+
+    def test_no_district_busy_line(self):
+        self.assertNotIn("busy week in La Joya ISD", self.script([]))
+        self.assertNotIn("busy week", self.script([]))
+
+    def test_busy_only_from_carter_calendar(self):
+        lead = {"when": "Monday, December 14, 4:00 PM", "title": "Club meeting"}
+        self.assertIn("busy week here at Jimmy Carter", self.script([lead] * 3))
+        self.assertIn("happening at Jimmy Carter", self.script([lead]))
+
+
+class LookBackOff(unittest.TestCase):
+    def test_listed_week_has_no_look_back(self):
+        week = json.loads(json.dumps(WEEK))
+        week["episode_date"] = "2026-12-14"
+        week["news"]["recap"] = LastWeekRecap.RECAP
+        s = build_script(week)
+        self.assertNotIn("quick look back", s)
+        self.assertNotIn("LAST WEEK", s)
+
+
 class RecapSources(unittest.TestCase):
     def test_recap_keeps_last_weeks_news_only(self):
         import datetime as dt

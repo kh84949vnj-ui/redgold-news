@@ -359,6 +359,8 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     add = out.append
     brk = next_break(week)
     items = news_items(week)
+    # The "busy week" hook goes by Jimmy Carter's own calendar, not the district's.
+    carter = (week.get("news") or {}).get("campus_leads") or []
 
     def say(anchor: int, *lines: str) -> None:
         add(f"[ANCHOR {anchor}]")
@@ -370,8 +372,10 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         hook = f"Welcome back from {week['prior_break']}. We hope you got some rest."
     elif brk:
         hook = f"It's the last week before {brk['reason']}, and we have a lot to cover."
-    elif len(items) >= 3:
-        hook = "It's a busy week in La Joya ISD, so let's get right to it."
+    elif len(carter) >= 3:
+        hook = "It's a busy week here at Jimmy Carter, so let's get right to it."
+    elif carter:
+        hook = "Here's what's happening at Jimmy Carter and around the district this week."
     else:
         hook = "Here's what you need to know this week."
     say(1, pick(GREETINGS), "I'm [ANCHOR 1].")
@@ -385,6 +389,8 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
     # the one before it) plus one plain line about why it matters.
     # ---- Last week: a short look back before this week's news.
     recap_say, recap_notes = recap_parts(week, last_pasted)
+    if week.get("episode_date") in c.load_keywords("no_look_back_weeks.txt"):
+        recap_say, recap_notes = [], []  # adviser turned the look back off this week
     for note in recap_notes:
         add(note)
         add("")
