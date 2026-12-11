@@ -1,6 +1,20 @@
 {
  "2026-12-14": {
   "placeholders": false,
-  "break_next_week": "Christmas Break"
+  "break_next_week": "Christmas Break",
+  "event_locations": {
+   "Palmview High School Choir Concert": {
+    "name": "Alejandro “Alex” H. Saenz Performing Arts Center",
+    "short": "Saenz Performing Arts Center"
+   },
+   "Juarez Lincoln High School Band Concert": {
+    "name": "Alejandro “Alex” H. Saenz Performing Arts Center",
+    "short": "Saenz Performing Arts Center"
+   },
+   "Palmview High School Band Concert": {
+    "name": "Alejandro “Alex” H. Saenz Performing Arts Center",
+    "short": "Saenz Performing Arts Center"
+   }
+  }
  }
 }

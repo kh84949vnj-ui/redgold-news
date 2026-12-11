@@ -254,6 +254,27 @@ class NoPlaceholders(unittest.TestCase):
         self.assertIn("[CUE OUTRO]", s)
 
 
+class PlacesAndHandoffs(unittest.TestCase):
+    def test_known_place_said_once_then_short(self):
+        from unittest import mock
+        week = json.loads(json.dumps(WEEK))
+        names = [l["title"] for l in week["news"]["leads"] if l.get("time")][:2]
+        place = {"name": "Big Arts Center", "short": "Arts Center"}
+        with mock.patch("rgn.episode.week_settings", return_value={"event_locations": {n: place for n in names}}):
+            s = build_script(week)
+        if len(names) == 2:
+            self.assertIn("It's at the Big Arts Center.", s)
+            self.assertIn("at the Arts Center too.", s)
+
+    def test_handoff_splits_campus_news(self):
+        from unittest import mock
+        week = json.loads(json.dumps(WEEK))
+        with mock.patch("rgn.episode.carter_reads", return_value=["One.", "---", "Two."]):
+            s = build_script(week)
+        self.assertIn("One.\n\n[ANCHOR", s)
+        self.assertIn("]\nTwo.", s)
+
+
 class LookBackOff(unittest.TestCase):
     def test_listed_week_has_no_look_back(self):
         week = json.loads(json.dumps(WEEK))

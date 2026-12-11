@@ -364,7 +364,8 @@ def week_settings(episode_date: str) -> dict:
 
 def carter_reads(episode_date: str) -> list[str]:
     """Jimmy Carter stories the adviser wrote for this episode week
-    (data/carter_news.json: {"YYYY-MM-DD": ["read", ...]}). They fill the campus story slot."""
+    (data/carter_news.json: {"YYYY-MM-DD": ["read", ...]}). They fill the campus story slot.
+    A "---" entry hands off to the other anchor."""
     path = c.DATA_DIR / "carter_news.json"
     if not path.exists():
         return []
@@ -387,7 +388,11 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         brk = {"reason": ov["break_next_week"], "manual": True}
     # The "busy week" hook goes by Jimmy Carter's own calendar, not the district's.
     carter_say = carter_reads(week.get("episode_date", ""))
-    carter = ((week.get("news") or {}).get("campus_leads") or []) + carter_say
+    carter = ((week.get("news") or {}).get("campus_leads") or []) + [r for r in carter_say if r != "---"]
+    # Known places for this week's events: {"title words": "place"}.
+    places = ov.get("event_locations") or {}
+    said_place = None
+    place_again = 0
 
     def say(anchor: int, *lines: str) -> None:
         add(f"[ANCHOR {anchor}]")
@@ -447,7 +452,17 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
         parts = [*recap_say, start] if ri == 0 else [pick(HANDOFFS).format(other=1)]
         for k, it in enumerate(run):
             last = it is reads[-1]
-            fact = linked_fact(it, prev, last) + (f" [{it['verify']}]" if it["verify"] else "")
+            place = next((v for k, v in places.items() if k.lower() in it.get("name", "").lower()), None)
+            if place:
+                repeat = said_place == place["name"]
+                where = ((f"That one's at the {place['short']} too." if not place_again
+                          else f"Same place, the {place['short']}.") if repeat
+                         else f"It's at the {place['name']}.")
+                place_again = place_again + 1 if repeat else 0
+                said_place = place["name"]
+                fact = linked_fact(it, prev, last) + " " + where
+            else:
+                fact = linked_fact(it, prev, last) + (f" [{it['verify']}]" if it["verify"] else "")
             parts += [fact, it["context"]]
             prev = it
             # At most one quick reaction from the co-anchor per episode, after
@@ -483,12 +498,24 @@ def build_script(week: dict, board_picks=None, pasted=None, last_pasted=None) ->
             add(f"[CAMPUS CALENDAR: {l['when']}: {l['title']}. Check with the front office, then add it below if it fits.]")
         add("")
     # The anchor with the campus story also tosses to the weather.
-    add(f"[ANCHOR {anchor}]")
     if carter_say:
         tail = ([f"And mark your calendars: this is the last week before {brk['reason']}."]
                 if brk and brk.get("manual") else [])
-        add(" ".join(carter_say + tail))
+        paras = [[]]
+        for r in carter_say:
+            if r == "---":
+                paras.append([])
+            else:
+                paras[-1].append(r)
+        paras = [x for x in paras if x]
+        paras[-1] += tail
+        for x in paras[:-1]:
+            say(anchor, *x)
+            anchor = 2 if anchor == 1 else 1
+        add(f"[ANCHOR {anchor}]")
+        add(" ".join(paras[-1]))
     else:
+        add(f"[ANCHOR {anchor}]")
         add("[ADD CAMPUS STORY: Jimmy Carter news or an RGN package]")
     add(pick(WEATHER_TOSS))
     add("")
