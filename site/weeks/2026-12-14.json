@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-12-14",
   "episode_label": "Monday, December 14, 2026",
-  "generated": "2026-12-12T00:10-06:00",
-  "generated_label": "Saturday, December 12 at 12:10 AM",
+  "generated": "2026-12-14T08:54-06:00",
+  "generated_label": "Monday, December 14 at 8:54 AM",
   "school_days": [
     {
       "date": "2026-12-14",
@@ -31,29 +31,30 @@
   "weather": {
     "script": [
       "Let's take a look at this week's weather forecast!",
-      "We're starting the week off cool on Monday, with a high of 64 under sunny skies.",
-      "Tuesday stays sunny, around 65, after a chilly start at 41.",
-      "Wednesday warms up to 74, and clouds roll in Thursday, with a high of 71.",
-      "And Friday brings a 34 percent chance of rain showers, topping out at 70.",
+      "We're starting the week off cool on Monday, with a high of 63 under sunny skies.",
+      "Tuesday stays sunny, around 63.",
+      "Wednesday warms up to 74, after a chilly start at 39.",
+      "Clouds roll in Thursday, with a high of 68.",
+      "And Friday brings a 20 percent chance of rain showers, topping out at 70.",
       "Bundle up on those cold mornings, and have a great week, RedWolves!"
     ],
     "days": [
       {
         "day": "Monday",
         "date": "2026-12-14",
-        "high": 64,
-        "low": 52,
+        "high": 63,
+        "low": 55,
         "rain": 0,
         "conditions": "Sunny",
         "available": true,
         "extended": false,
-        "observed": false
+        "observed": true
       },
       {
         "day": "Tuesday",
         "date": "2026-12-15",
-        "high": 65,
-        "low": 41,
+        "high": 63,
+        "low": 40,
         "rain": 0,
         "conditions": "Sunny",
         "available": true,
@@ -64,9 +65,9 @@
         "day": "Wednesday",
         "date": "2026-12-16",
         "high": 74,
-        "low": 43,
-        "rain": 1,
-        "conditions": "Mostly Sunny",
+        "low": 39,
+        "rain": 0,
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -74,10 +75,10 @@
       {
         "day": "Thursday",
         "date": "2026-12-17",
-        "high": 71,
-        "low": 55,
-        "rain": 15,
-        "conditions": "Slight Chance Rain Showers then Mostly Cloudy",
+        "high": 68,
+        "low": 52,
+        "rain": 13,
+        "conditions": "Mostly Cloudy",
         "available": true,
         "extended": false,
         "observed": false
@@ -86,18 +87,20 @@
         "day": "Friday",
         "date": "2026-12-18",
         "high": 70,
-        "low": 56,
-        "rain": 34,
-        "conditions": "Chance Rain Showers",
+        "low": 55,
+        "rain": 20,
+        "conditions": "Slight Chance Rain Showers",
         "available": true,
         "extended": false,
         "observed": false
       }
     ],
-    "updated": "Saturday, December 12 at 12:00 AM",
+    "updated": "Monday, December 14 at 8:45 AM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": []
+    "notes": [
+      "Measured at McAllen, Miller International Airport (NWS weather station): Monday morning low."
+    ]
   },
   "menu": {
     "script": [
