@@ -1,0 +1,227 @@
+{
+  "episode_date": "2026-12-21",
+  "episode_label": "Monday, December 21, 2026",
+  "generated": "2026-12-18T11:53-06:00",
+  "generated_label": "Friday, December 18 at 11:53 AM",
+  "school_days": [],
+  "closures": [
+    {
+      "date": "2026-12-21",
+      "label": "Monday, December 21",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-22",
+      "label": "Tuesday, December 22",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Wednesday, December 23",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-24",
+      "label": "Thursday, December 24",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-25",
+      "label": "Friday, December 25",
+      "reason": "Winter Break"
+    }
+  ],
+  "prior_break": null,
+  "next_closures": [
+    {
+      "date": "2026-12-28",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-29",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-30",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-31",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2027-01-01",
+      "reason": "Winter Break"
+    }
+  ],
+  "weather": {
+    "script": [
+      "There's no school this week for Winter Break, so here's your forecast for the time off!",
+      "We're starting the week off mild on Monday, with a high of 78.",
+      "The sun comes back out Tuesday, topping out at 88, and Wednesday cools down to 71.",
+      "Thursday cools down to 60.",
+      "And Friday warms up to 64, after a chilly start at 38.",
+      "Bundle up on those cold mornings, and have a happy Winter, RedWolves!"
+    ],
+    "days": [
+      {
+        "day": "Monday",
+        "date": "2026-12-21",
+        "high": 78,
+        "low": 55,
+        "rain": 1,
+        "conditions": "Areas Of Fog then Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-22",
+        "high": 88,
+        "low": 63,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-23",
+        "high": 71,
+        "low": 59,
+        "rain": 1,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-24",
+        "high": 60,
+        "low": 42,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Friday",
+        "date": "2026-12-25",
+        "high": 64,
+        "low": 38,
+        "rain": 0,
+        "conditions": "sunny",
+        "available": true,
+        "extended": true,
+        "observed": false
+      }
+    ],
+    "updated": "Friday, December 18 at 11:45 AM",
+    "source": "National Weather Service, La Joya TX",
+    "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
+    "notes": [
+      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
+    ]
+  },
+  "menu": {
+    "script": [
+      "Hey, RedWolves! Here's what's cookin' this week.",
+      "Enjoy your meals, RedWolves!"
+    ],
+    "notes": [],
+    "source": "La Joya ISD Child Nutrition (High School menu)",
+    "source_url": "https://www.lajoyaisdcns.com/index.php?sid=0208131445498761&page=menus"
+  },
+  "news": {
+    "closures": [
+      "Monday, December 21 through Sunday, December 27: Winter Break (No Classes/District Closed)"
+    ],
+    "leads": [],
+    "campus_leads": [],
+    "board": [],
+    "board_page": "https://meetings.boardbook.org/Public/Organization/3263",
+    "calendar_page": "https://www.lajoyaisd.com/calendar",
+    "notes": [
+      "No district or campus calendar events this week. Ask campus staff for school news."
+    ],
+    "sensitive_keywords": [
+      "suicide",
+      "self-harm",
+      "self harm",
+      "mental health",
+      "crisis",
+      "depression",
+      "bullying",
+      "abuse",
+      "assault",
+      "violence",
+      "harassment",
+      "sexual",
+      "trafficking",
+      "overdose",
+      "fentanyl",
+      "drug",
+      "alcohol",
+      "vaping",
+      "vape",
+      "grief",
+      "memorial",
+      "death",
+      "in memory",
+      "condolence",
+      "eating disorder",
+      "threat",
+      "lockdown",
+      "shooting",
+      "weapon",
+      "intruder",
+      "investigation",
+      "arrest",
+      "lawsuit",
+      "litigation",
+      "termination",
+      "personnel"
+    ],
+    "recap": [
+      {
+        "title": "Community Engagement Meeting (Mendiola Elementary)",
+        "date": "2026-12-14",
+        "time": "5:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School Choir Concert",
+        "date": "2026-12-14",
+        "time": "6:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Juarez Lincoln High School Band Concert",
+        "date": "2026-12-15",
+        "time": "6:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Community Engagement Meeting (Cesar Chavez MS)",
+        "date": "2026-12-16",
+        "time": "5:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      },
+      {
+        "title": "Palmview High School Band Concert",
+        "date": "2026-12-16",
+        "time": "6:30 PM",
+        "source": "district calendar",
+        "flagged": false
+      }
+    ]
+  }
+}
