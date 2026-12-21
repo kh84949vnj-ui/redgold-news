@@ -1,8 +1,8 @@
 {
   "episode_date": "2026-12-21",
   "episode_label": "Monday, December 21, 2026",
-  "generated": "2026-12-18T11:53-06:00",
-  "generated_label": "Friday, December 18 at 11:53 AM",
+  "generated": "2026-12-21T00:19-06:00",
+  "generated_label": "Monday, December 21 at 12:19 AM",
   "school_days": [],
   "closures": [
     {
@@ -57,20 +57,20 @@
   "weather": {
     "script": [
       "There's no school this week for Winter Break, so here's your forecast for the time off!",
-      "We're starting the week off mild on Monday, with a high of 78.",
-      "The sun comes back out Tuesday, topping out at 88, and Wednesday cools down to 71.",
-      "Thursday cools down to 60.",
-      "And Friday warms up to 64, after a chilly start at 38.",
+      "We're starting the week off warm on Monday, with a high of 80.",
+      "The sun comes back out Tuesday, topping out at 89, and Wednesday cools down to 74.",
+      "Thursday cools down to 64.",
+      "And Friday warms up to 69, after a chilly start at 39.",
       "Bundle up on those cold mornings, and have a happy Winter, RedWolves!"
     ],
     "days": [
       {
         "day": "Monday",
         "date": "2026-12-21",
-        "high": 78,
-        "low": 55,
-        "rain": 1,
-        "conditions": "Areas Of Fog then Mostly Sunny",
+        "high": 80,
+        "low": 53,
+        "rain": 0,
+        "conditions": "Patchy Fog then Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -78,10 +78,10 @@
       {
         "day": "Tuesday",
         "date": "2026-12-22",
-        "high": 88,
-        "low": 63,
+        "high": 89,
+        "low": 53,
         "rain": 0,
-        "conditions": "Mostly Sunny",
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -89,9 +89,9 @@
       {
         "day": "Wednesday",
         "date": "2026-12-23",
-        "high": 71,
-        "low": 59,
-        "rain": 1,
+        "high": 74,
+        "low": 63,
+        "rain": 0,
         "conditions": "Sunny",
         "available": true,
         "extended": false,
@@ -100,10 +100,10 @@
       {
         "day": "Thursday",
         "date": "2026-12-24",
-        "high": 60,
-        "low": 42,
+        "high": 64,
+        "low": 43,
         "rain": 0,
-        "conditions": "Mostly Sunny",
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
         "observed": false
@@ -111,21 +111,19 @@
       {
         "day": "Friday",
         "date": "2026-12-25",
-        "high": 64,
-        "low": 38,
+        "high": 69,
+        "low": 39,
         "rain": 0,
-        "conditions": "sunny",
+        "conditions": "Sunny",
         "available": true,
-        "extended": true,
+        "extended": false,
         "observed": false
       }
     ],
-    "updated": "Friday, December 18 at 11:45 AM",
+    "updated": "Monday, December 21 at 12:15 AM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": [
-      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
-    ]
+    "notes": []
   },
   "menu": {
     "script": [
