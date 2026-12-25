@@ -1,0 +1,170 @@
+{
+  "episode_date": "2026-12-28",
+  "episode_label": "Monday, December 28, 2026",
+  "generated": "2026-12-25T13:01-06:00",
+  "generated_label": "Friday, December 25 at 1:01 PM",
+  "school_days": [],
+  "closures": [
+    {
+      "date": "2026-12-28",
+      "label": "Monday, December 28",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-29",
+      "label": "Tuesday, December 29",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-30",
+      "label": "Wednesday, December 30",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2026-12-31",
+      "label": "Thursday, December 31",
+      "reason": "Winter Break"
+    },
+    {
+      "date": "2027-01-01",
+      "label": "Friday, January 1",
+      "reason": "Winter Break"
+    }
+  ],
+  "prior_break": null,
+  "next_closures": [],
+  "weather": {
+    "script": [
+      "There's no school this week for Winter Break, so here's your forecast for the time off!",
+      "We're starting the week off mild on Monday, with a high of 71 under sunny skies, after a chilly start at 44.",
+      "Tuesday stays sunny, around 71, and Wednesday warms up to 77.",
+      "Thursday warms up to 84.",
+      "And Friday stays mostly sunny, around 85.",
+      "Bundle up on those cold mornings, and have a happy Winter, RedWolves!"
+    ],
+    "days": [
+      {
+        "day": "Monday",
+        "date": "2026-12-28",
+        "high": 71,
+        "low": 44,
+        "rain": 0,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Tuesday",
+        "date": "2026-12-29",
+        "high": 71,
+        "low": 45,
+        "rain": 0,
+        "conditions": "Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Wednesday",
+        "date": "2026-12-30",
+        "high": 77,
+        "low": 51,
+        "rain": 1,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Thursday",
+        "date": "2026-12-31",
+        "high": 84,
+        "low": 58,
+        "rain": 0,
+        "conditions": "Mostly Sunny",
+        "available": true,
+        "extended": false,
+        "observed": false
+      },
+      {
+        "day": "Friday",
+        "date": "2027-01-01",
+        "high": 85,
+        "low": 62,
+        "rain": 0,
+        "conditions": "mostly sunny",
+        "available": true,
+        "extended": true,
+        "observed": false
+      }
+    ],
+    "updated": "Friday, December 25 at 12:56 PM",
+    "source": "National Weather Service, La Joya TX",
+    "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
+    "notes": [
+      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
+    ]
+  },
+  "menu": {
+    "script": [
+      "Hey, RedWolves! Here's what's cookin' this week.",
+      "Enjoy your meals, RedWolves!"
+    ],
+    "notes": [],
+    "source": "La Joya ISD Child Nutrition (High School menu)",
+    "source_url": "https://www.lajoyaisdcns.com/index.php?sid=0208131445498761&page=menus"
+  },
+  "news": {
+    "closures": [
+      "Friday, December 25 through Friday, January 1: Winter Break (No Classes/District Closed)"
+    ],
+    "leads": [],
+    "campus_leads": [],
+    "board": [],
+    "board_page": "https://meetings.boardbook.org/Public/Organization/3263",
+    "calendar_page": "https://www.lajoyaisd.com/calendar",
+    "notes": [
+      "No district or campus calendar events this week. Ask campus staff for school news."
+    ],
+    "sensitive_keywords": [
+      "suicide",
+      "self-harm",
+      "self harm",
+      "mental health",
+      "crisis",
+      "depression",
+      "bullying",
+      "abuse",
+      "assault",
+      "violence",
+      "harassment",
+      "sexual",
+      "trafficking",
+      "overdose",
+      "fentanyl",
+      "drug",
+      "alcohol",
+      "vaping",
+      "vape",
+      "grief",
+      "memorial",
+      "death",
+      "in memory",
+      "condolence",
+      "eating disorder",
+      "threat",
+      "lockdown",
+      "shooting",
+      "weapon",
+      "intruder",
+      "investigation",
+      "arrest",
+      "lawsuit",
+      "litigation",
+      "termination",
+      "personnel"
+    ],
+    "recap": []
+  }
+}

@@ -1,85 +1,64 @@
 {
-  "episode_date": "2026-12-21",
-  "episode_label": "Monday, December 21, 2026",
-  "generated": "2026-12-21T00:19-06:00",
-  "generated_label": "Monday, December 21 at 12:19 AM",
+  "episode_date": "2026-12-28",
+  "episode_label": "Monday, December 28, 2026",
+  "generated": "2026-12-25T13:01-06:00",
+  "generated_label": "Friday, December 25 at 1:01 PM",
   "school_days": [],
   "closures": [
     {
-      "date": "2026-12-21",
-      "label": "Monday, December 21",
-      "reason": "Winter Break"
-    },
-    {
-      "date": "2026-12-22",
-      "label": "Tuesday, December 22",
-      "reason": "Winter Break"
-    },
-    {
-      "date": "2026-12-23",
-      "label": "Wednesday, December 23",
-      "reason": "Winter Break"
-    },
-    {
-      "date": "2026-12-24",
-      "label": "Thursday, December 24",
-      "reason": "Winter Break"
-    },
-    {
-      "date": "2026-12-25",
-      "label": "Friday, December 25",
-      "reason": "Winter Break"
-    }
-  ],
-  "prior_break": null,
-  "next_closures": [
-    {
       "date": "2026-12-28",
+      "label": "Monday, December 28",
       "reason": "Winter Break"
     },
     {
       "date": "2026-12-29",
+      "label": "Tuesday, December 29",
       "reason": "Winter Break"
     },
     {
       "date": "2026-12-30",
+      "label": "Wednesday, December 30",
       "reason": "Winter Break"
     },
     {
       "date": "2026-12-31",
+      "label": "Thursday, December 31",
       "reason": "Winter Break"
     },
     {
       "date": "2027-01-01",
+      "label": "Friday, January 1",
       "reason": "Winter Break"
     }
   ],
+  "prior_break": null,
+  "next_closures": [],
   "weather": {
     "script": [
       "There's no school this week for Winter Break, so here's your forecast for the time off!",
-      "We're starting the week off warm on Monday, with a high of 80.",
-      "The sun comes back out Tuesday, topping out at 89, and Wednesday cools down to 74.",
-      "Thursday cools down to 64.",
-      "And Friday warms up to 69, after a chilly start at 39.",
+      "We're starting the week off mild on Monday, with a high of 71 under sunny skies, after a chilly start at 44.",
+      "Tuesday stays sunny, around 71, and Wednesday warms up to 77.",
+      "Thursday warms up to 84.",
+      "And Friday stays mostly sunny, around 85.",
       "Bundle up on those cold mornings, and have a happy Winter, RedWolves!"
     ],
     "days": [
       {
         "day": "Monday",
-        "date": "2026-12-21",
-        "high": 80,
-        "low": 53,
+        "date": "2026-12-28",
+        "high": 71,
+        "low": 44,
         "rain": 0,
-        "conditions": "Patchy Fog then Sunny",
+        "conditions": "Sunny",
         "available": true,
         "extended": false,
         "observed": false
       },
       {
         "day": "Tuesday",
-        "date": "2026-12-22",
-        "high": 89,
-        "low": 53,
+        "date": "2026-12-29",
+        "high": 71,
+        "low": 45,
         "rain": 0,
         "conditions": "Sunny",
         "available": true,
@@ -88,42 +67,44 @@
       },
       {
         "day": "Wednesday",
-        "date": "2026-12-23",
-        "high": 74,
-        "low": 63,
-        "rain": 0,
-        "conditions": "Sunny",
+        "date": "2026-12-30",
+        "high": 77,
+        "low": 51,
+        "rain": 1,
+        "conditions": "Mostly Sunny",
         "available": true,
         "extended": false,
         "observed": false
       },
       {
         "day": "Thursday",
-        "date": "2026-12-24",
-        "high": 64,
-        "low": 43,
+        "date": "2026-12-31",
+        "high": 84,
+        "low": 58,
         "rain": 0,
-        "conditions": "Sunny",
+        "conditions": "Mostly Sunny",
         "available": true,
         "extended": false,
         "observed": false
       },
       {
         "day": "Friday",
-        "date": "2026-12-25",
-        "high": 69,
-        "low": 39,
+        "date": "2027-01-01",
+        "high": 85,
+        "low": 62,
         "rain": 0,
-        "conditions": "Sunny",
+        "conditions": "mostly sunny",
         "available": true,
-        "extended": false,
+        "extended": true,
         "observed": false
       }
     ],
-    "updated": "Monday, December 21 at 12:15 AM",
+    "updated": "Friday, December 25 at 12:56 PM",
     "source": "National Weather Service, La Joya TX",
     "source_url": "https://forecast.weather.gov/MapClick.php?lat=26.247&lon=-98.4814",
-    "notes": []
+    "notes": [
+      "Friday comes from NWS grid data because the 7-day text forecast doesn't reach it yet. These numbers can still change, so rerun the morning of recording."
+    ]
   },
   "menu": {
     "script": [
@@ -136,7 +117,7 @@
   },
   "news": {
     "closures": [
-      "Monday, December 21 through Sunday, December 27: Winter Break (No Classes/District Closed)"
+      "Friday, December 25 through Friday, January 1: Winter Break (No Classes/District Closed)"
     ],
     "leads": [],
     "campus_leads": [],
@@ -184,42 +165,6 @@
       "termination",
       "personnel"
     ],
-    "recap": [
-      {
-        "title": "Community Engagement Meeting (Mendiola Elementary)",
-        "date": "2026-12-14",
-        "time": "5:30 PM",
-        "source": "district calendar",
-        "flagged": false
-      },
-      {
-        "title": "Palmview High School Choir Concert",
-        "date": "2026-12-14",
-        "time": "6:30 PM",
-        "source": "district calendar",
-        "flagged": false
-      },
-      {
-        "title": "Juarez Lincoln High School Band Concert",
-        "date": "2026-12-15",
-        "time": "6:30 PM",
-        "source": "district calendar",
-        "flagged": false
-      },
-      {
-        "title": "Community Engagement Meeting (Cesar Chavez MS)",
-        "date": "2026-12-16",
-        "time": "5:30 PM",
-        "source": "district calendar",
-        "flagged": false
-      },
-      {
-        "title": "Palmview High School Band Concert",
-        "date": "2026-12-16",
-        "time": "6:30 PM",
-        "source": "district calendar",
-        "flagged": false
-      }
-    ]
+    "recap": []
   }
 }
